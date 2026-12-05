@@ -497,8 +497,11 @@ const MB=(()=>{let ac=null,out=null,on=false,timer=null,t0=0,idx=0;
   const LEN=pos+3;for(let b=0;b<CH.length;b++){const c=CH[b],x=b*3;EV.push([x,ROOT[c]+12,.11,2.2],[x+1,FIFTH[c]+12,.06,1.4],[x+2,FIFTH[c]+12,.06,1.4])}
   EV.sort((a,b)=>a[0]-b[0]);
   function pump(){if(!on)return;const horizon=ac.currentTime+1.2;
-    while(true){const e=EV[idx],t=t0+e[0]*B;if(t>horizon)break;ding(e[1],t,e[2],e[3]);idx++;if(idx>=EV.length){idx=0;t0+=LEN*B}}
+    while(true){const e=EV[idx],t=t0+e[0]*B;if(t>horizon)break;if(t>ac.currentTime-.05)ding(e[1],t,e[2],e[3]);idx++;if(idx>=EV.length){idx=0;t0+=LEN*B}}
     timer=setTimeout(pump,300)}
+  function wake(){if(on&&ac&&ac.state!=="running")ac.resume().catch(()=>{})}
+  document.addEventListener("visibilitychange",()=>{if(!ac||!on)return;if(document.hidden)ac.suspend().catch(()=>{});else wake()});
+  document.addEventListener("pointerdown",wake,true);
   return{get on(){return on},start(){if(!init())return false;ac.resume();if(on)return true;on=true;out.gain.cancelScheduledValues(ac.currentTime);out.gain.setValueAtTime(.5,ac.currentTime);t0=ac.currentTime+.15;idx=0;pump();return true},
     stop(){on=false;clearTimeout(timer);if(ac){out.gain.setTargetAtTime(0,ac.currentTime,.15)}},
     chime(){if(!init())return;ac.resume();const t=ac.currentTime+.02;if(!on)out.gain.setValueAtTime(.5,t);[84,88,91,96].forEach((m,k)=>ding(m,t+k*.09,.16,1.6))}}})();
