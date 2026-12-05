@@ -235,7 +235,7 @@ h1 i.s::before{content:"";position:absolute;left:2%;right:2%;top:-.04em;height:.
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="config.js?v=3"></script>
+<script src="config.js?v=4"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -526,7 +526,7 @@ function cleanNotes(snap){const out={};snap.docs.forEach(doc=>{const d=doc.data(
 function useDemo(msg){demo=true;canWrite=true;myId="me";
   cfg=norm({title:"给你的圣诞树",start:`${yr}-12-06`,time:"14:00",tzo:540,count:17,gifts:[]});notes={};
   $("note").textContent=msg;$("note").hidden=false;render()}
-const C=window.TREE||{};let sbc=null,booted=false;
+const C=(window.TREE&&window.TREE.url)?window.TREE:{url:"https://zvlmiluxhzjtuaqivnhu.supabase.co",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp2bG1pbHV4aHpqdHVhcWl2bmh1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0Njc1OTIsImV4cCI6MjExMjA0MzU5Mn0.c2zLsdh5nhz1PndYslyzdW1zNerR_0O6B3A6muN04fc",viewer:"tree@example.com"};let sbc=null,booted=false;
 async function loadTree(){const [st,gs]=await Promise.all([sbc.from("settings").select("data").eq("id",1).maybeSingle(),sbc.from("gifts").select("day,photo,caption")]);
   if(st.error)throw st.error;const d=(st.data&&st.data.data)||{},rows=gs.data||[];
   const ps=(Array.isArray(d.people)?d.people:[]).map(x=>String(x).trim().slice(0,12)).filter(Boolean);if(ps.length>=2)people=ps.slice(0,2);
