@@ -14,7 +14,7 @@
    COLOUR blush #f9e9df ground, pink #f6a8bd, red line #e3262f, cobalt #2b3fb3, sky #9cbcf0, sun yellow #f7c21b, cream #fffaf0, leaf green #7db88b
    TYPE Bevan wide serif title, outlined, with snow caps (like a snowy poster), ZCOOL KuaiLe hand lettering, Patrick Hand digits, system sans body
    LAYOUT title + ribbon countdown on top; tree centred with day-cards hanging; 19 presents in rows at its foot; editor as a card */
-:root{color-scheme:light;--bg:#f9e9df;--ink:#3b2b3a;--mute:#6e5a68;--red:#e3262f;--pink:#f6a8bd;--pinkl:#fbd1db;--blue:#2b3fb3;--sky:#9cbcf0;--yel:#f7c21b;--cream:#fffaf0;--line:#efcfc9}
+:root{color-scheme:light;--bg:#f9e9df;--ink:#3b2b3a;--mute:#6e5a68;--red:#e3262f;--rose:#d4507e;--pink:#f6a8bd;--pinkl:#fbd1db;--blue:#2b3fb3;--sky:#9cbcf0;--yel:#f7c21b;--cream:#fffaf0;--line:#efcfc9}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 "PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
@@ -29,12 +29,12 @@ h1{font-family:"Bevan",Rockwell,Georgia,serif;font-weight:400;font-size:clamp(28
 h1>span{display:block;white-space:nowrap}
 h1 i{font-style:normal;position:relative;display:inline-block}
 h1 .m i{color:#9fd0aa;text-shadow:0.03em 0em 0 #2e6b4a,-0.03em 0em 0 #2e6b4a,0em 0.03em 0 #2e6b4a,0em -0.03em 0 #2e6b4a,0.022em 0.022em 0 #2e6b4a,-0.022em 0.022em 0 #2e6b4a,0.022em -0.022em 0 #2e6b4a,-0.022em -0.022em 0 #2e6b4a,0.055em 0.055em 0 #2e6b4a}
-h1 .c i{color:#f6a8bd;text-shadow:0.03em 0em 0 var(--red),-0.03em 0em 0 var(--red),0em 0.03em 0 var(--red),0em -0.03em 0 var(--red),0.022em 0.022em 0 var(--red),-0.022em 0.022em 0 var(--red),0.022em -0.022em 0 var(--red),-0.022em -0.022em 0 var(--red),0.055em 0.055em 0 var(--red)}
+h1 .c i{color:#f6a8bd;text-shadow:0.03em 0em 0 var(--rose),-0.03em 0em 0 var(--rose),0em 0.03em 0 var(--rose),0em -0.03em 0 var(--rose),0.022em 0.022em 0 var(--rose),-0.022em 0.022em 0 var(--rose),0.022em -0.022em 0 var(--rose),-0.022em -0.022em 0 var(--rose),0.055em 0.055em 0 var(--rose)}
 h1 i.s::before{content:"";position:absolute;left:2%;right:2%;top:-.04em;height:.24em;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%2034%22%3E%3Cpath%20d%3D%22M3%2022C1%2012%2010%206%2018%2011C21%202%2035%201%2040%209C46%202%2058%203%2062%2010C68%204%2081%205%2085%2013C93%2010%20100%2017%2097%2024C90%2027%2084%2024%2080%2026C79%2033%2071%2033%2070%2026C62%2029%2056%2025%2050%2028C44%2030%2038%2025%2030%2028C24%2030%2020%2024%2014%2027C9%2029%204%2027%203%2022Z%22%20fill%3D%22%23fff%22%20stroke%3D%22%233b2b3a%22%20stroke-width%3D%222.6%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") center/100% 100% no-repeat;z-index:1}
 .name{margin:4px 0 0;font:400 clamp(18px,min(3.6vw,3vh),28px)/1.2 "ZCOOL KuaiLe","PingFang SC",sans-serif;color:#ec6f98;letter-spacing:.04em}
 .sub{margin:4px 0 0;line-height:1.4;color:var(--blue);font-family:"ZCOOL KuaiLe","PingFang SC",sans-serif;font-size:15px}
 .cdlab{font-size:13px;color:var(--blue);margin-bottom:6px;font-family:"ZCOOL KuaiLe","PingFang SC",sans-serif}
-.cd{display:flex;align-items:baseline;gap:4px;background:var(--pinkl);border:2px solid var(--red);border-radius:6px;padding:6px 18px 4px;color:var(--red);font:400 15px "ZCOOL KuaiLe","PingFang SC",sans-serif;white-space:nowrap;transform:rotate(-1.5deg)}
+.cd{display:flex;align-items:baseline;gap:4px;background:var(--pinkl);border:2px solid var(--red);border-radius:6px;padding:6px 18px 4px;color:var(--rose);font:400 15px "ZCOOL KuaiLe","PingFang SC",sans-serif;white-space:nowrap;transform:rotate(-1.5deg)}
 .cd b{font:400 clamp(24px,min(4.4vw,4vh),38px)/1 "Patrick Hand",sans-serif;font-variant-numeric:tabular-nums;margin-left:8px}
 .cd b:first-child{margin-left:0}
 .stage{position:relative;width:min(100cqw - 8px,100cqh);aspect-ratio:1}
@@ -44,21 +44,21 @@ h1 i.s::before{content:"";position:absolute;left:2%;right:2%;top:-.04em;height:.
 .wb{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:center;padding-top:2px}
 .wbtn{border:0;background:none;padding:0;cursor:pointer;transform:rotate(-2deg);transition:transform .2s;filter:drop-shadow(2px 0 0 var(--red)) drop-shadow(-2px 0 0 var(--red)) drop-shadow(0 2px 0 var(--red)) drop-shadow(0 -2px 0 var(--red))}
 .wbtn i{display:block;font-style:normal;background:var(--pink);clip-path:polygon(0 0,100% 0,92% 50%,100% 100%,0 100%,8% 50%);padding:11px 44px 9px}
-.wbtn b{font:400 19px/1.2 "ZCOOL KuaiLe","PingFang SC",sans-serif;color:var(--red);white-space:nowrap}
+.wbtn b{font:400 19px/1.2 "ZCOOL KuaiLe","PingFang SC",sans-serif;color:var(--rose);white-space:nowrap}
 .wbtn b::before,.wbtn b::after{content:"♥";font-size:.7em;color:var(--cream);margin:0 8px;vertical-align:2px}
 .wbtn:hover{transform:rotate(0) scale(1.05)}
 .wbtn:focus-visible{outline:3px dashed var(--blue);outline-offset:6px}
-.hint{text-align:center;margin:0 auto 4px;max-width:720px;text-wrap:balance;color:var(--red);font:400 17px/1.4 "ZCOOL KuaiLe","PingFang SC",sans-serif;min-height:1.4em}
+.hint{text-align:center;margin:0 auto 4px;max-width:720px;text-wrap:balance;color:var(--rose);font:400 17px/1.4 "ZCOOL KuaiLe","PingFang SC",sans-serif;min-height:1.4em}
 .tree>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .glowb{animation:tw 2.4s ease-in-out infinite}
 @keyframes tw{0%,100%{opacity:1}50%{opacity:.25}}
 .dove{transform-box:fill-box;transform-origin:center}
 @keyframes flap{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-.tag{position:absolute;width:11.5%;transform:translateX(-50%);border:0;padding:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;z-index:2;color:var(--red)}
+.tag{position:absolute;width:11.5%;transform:translateX(-50%);border:0;padding:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;z-index:2;color:var(--rose)}
 .tag::before{content:"";width:1.5px;height:10px;background:var(--blue)}
 .tag span{display:block;width:100%;transform:rotate(var(--r));transform-origin:50% 0;transition:transform .25s;filter:drop-shadow(1.6px 0 0 var(--red)) drop-shadow(-1.6px 0 0 var(--red)) drop-shadow(0 1.6px 0 var(--red)) drop-shadow(0 -1.6px 0 var(--red))}
 .tag i{display:block;font-style:normal;background:var(--pink);font:400 clamp(8.5px,2.2vw,15px)/1.15 "ZCOOL KuaiLe","PingFang SC",sans-serif;text-align:center;padding:4px 11% 3px;overflow:hidden;clip-path:polygon(0 0,100% 0,90% 50%,100% 100%,0 100%,10% 50%);white-space:nowrap}
-.tag s{display:block;text-decoration:none;font-size:.8em;line-height:1.1;min-height:1.1em;color:var(--red)}
+.tag s{display:block;text-decoration:none;font-size:.8em;line-height:1.1;min-height:1.1em;color:var(--rose)}
 .tag.empty-day s{color:#c97a8c}
 .tag.today i{background:var(--yel)}
 .tag.today span{animation:sway 2.2s ease-in-out infinite}
@@ -87,31 +87,31 @@ h1 i.s::before{content:"";position:absolute;left:2%;right:2%;top:-.04em;height:.
 .btn:hover{background:#fff}
 .btn:disabled{opacity:.6;cursor:default}
 .btn:focus-visible,.x:focus-visible{outline:3px dashed var(--blue);outline-offset:3px}
-.btn.pri{background:var(--red);border-color:var(--red);color:var(--cream)}
+.btn.pri{background:var(--red);border-color:var(--rose);color:var(--cream)}
 .dbg{margin-top:10px;padding:10px 12px;border:2px dashed var(--sky);border-radius:10px}
 .dbg .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
 .dbgbar{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:9;border:2px solid var(--blue);background:var(--yel);color:var(--blue);border-radius:99px;padding:4px 14px;font:400 14px "ZCOOL KuaiLe","PingFang SC",sans-serif;cursor:pointer;white-space:nowrap;max-width:calc(100vw - 16px);overflow:hidden;text-overflow:ellipsis}
 .ov{position:fixed;inset:0;background:rgba(59,43,58,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
 .ov.show{display:flex}
 .card{position:relative;width:min(480px,100%);max-height:calc(100% - 8px);overflow:auto;background:var(--cream);color:var(--ink);border:2.5px solid var(--red);border-radius:16px;padding:24px 22px 20px;box-shadow:6px 6px 0 var(--pink)}
-.card h2{font:400 32px/1.15 "ZCOOL KuaiLe","PingFang SC",sans-serif;margin:0 44px 4px 0;color:var(--red)}
+.card h2{font:400 32px/1.15 "ZCOOL KuaiLe","PingFang SC",sans-serif;margin:0 44px 4px 0;color:var(--rose)}
 .card .meta{font-size:14px;color:var(--blue)}
 .card p{font-size:17px;margin:12px 0 4px;white-space:pre-wrap;overflow-wrap:anywhere}
 .photo{margin:18px auto 4px;background:#fff;padding:12px 12px 14px;border:2px solid var(--pink);border-radius:6px;box-shadow:4px 5px 0 var(--pinkl);transform:rotate(-1.5deg);max-width:420px}
 .photo .pic{border-radius:3px;overflow:hidden;background:var(--pinkl)}
-.photo .cap{font:400 clamp(19px,4.6vw,23px)/1.45 "ZCOOL KuaiLe","PingFang SC",sans-serif;color:var(--red);text-align:center;margin:12px 4px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.photo .cap{font:400 clamp(19px,4.6vw,23px)/1.45 "ZCOOL KuaiLe","PingFang SC",sans-serif;color:var(--rose);text-align:center;margin:12px 4px 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .photo img{display:block;width:100%;max-height:56vh;object-fit:contain;background:#fff}
 .ph{display:grid;place-items:center;height:150px;color:var(--mute);font-size:15px;text-align:center;padding:16px}
 .msgs{margin-top:14px;display:grid;gap:12px}
 .msg{background:#fff;border:2px solid var(--pink);border-radius:12px;padding:10px 14px 12px}
 .msg .who{font-size:13px;color:var(--blue)}
-.msg .txt{font:400 clamp(20px,5vw,24px)/1.4 "ZCOOL KuaiLe","PingFang SC",sans-serif;color:var(--red);white-space:pre-wrap;overflow-wrap:anywhere;margin-top:2px}
+.msg .txt{font:400 clamp(20px,5vw,24px)/1.4 "ZCOOL KuaiLe","PingFang SC",sans-serif;color:var(--rose);white-space:pre-wrap;overflow-wrap:anywhere;margin-top:2px}
 .msg.blank .txt{color:#c9a3ad;font-size:17px}
 .write label{display:block;font-size:14px;color:var(--blue);margin:16px 0 6px}
 .write textarea{width:100%;min-height:90px;resize:vertical;font-size:17px;padding:10px 12px;border:2px solid var(--pink);border-radius:12px;background:#fff}
-.write textarea:focus{outline:none;border-color:var(--red)}
+.write textarea:focus{outline:none;border-color:var(--rose)}
 .row{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin-top:16px;flex-wrap:wrap}
-.x{position:absolute;top:10px;right:8px;width:44px;height:44px;border:0;background:none;font-size:28px;cursor:pointer;color:var(--red);border-radius:50%}
+.x{position:absolute;top:10px;right:8px;width:44px;height:44px;border:0;background:none;font-size:28px;cursor:pointer;color:var(--rose);border-radius:50%}
 .ed{width:min(680px,100%)}
 .ed h3{font:400 19px "ZCOOL KuaiLe","PingFang SC",sans-serif;color:var(--blue);margin:22px 0 8px}
 .ed label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
@@ -120,16 +120,24 @@ h1 i.s::before{content:"";position:absolute;left:2%;right:2%;top:-.04em;height:.
 .three{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
 .sm{min-height:44px;min-width:44px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;padding:0 12px}
 .gi{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px 14px;padding:12px;border:1.5px solid var(--line);border-radius:14px;background:#fff;margin-bottom:10px}
-.gi h4{margin:0;font:400 17px "ZCOOL KuaiLe","PingFang SC",sans-serif;color:var(--red)}
+.gi h4{margin:0;font:400 17px "ZCOOL KuaiLe","PingFang SC",sans-serif;color:var(--rose)}
 .th{width:84px;height:84px;border-radius:10px;background:var(--pinkl);overflow:hidden;display:grid;place-items:center;font-size:13px;color:var(--mute);text-align:center}
 .th img{width:100%;height:100%;object-fit:cover}
+.bad{font-size:12px;line-height:1.3;color:var(--rose);padding:4px}
 .gi .acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
 .file{position:relative;overflow:hidden;display:inline-flex;align-items:center}
 .file input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .login{width:min(400px,100%)}
 .login label{display:block;font-size:14px;color:var(--blue);margin:14px 0 4px}
 .login input{width:100%;font-size:17px;padding:10px 12px;border:2px solid var(--pink);border-radius:12px;background:#fff}
-.login input:focus{outline:none;border-color:var(--red)}
+.login input:focus{outline:none;border-color:var(--rose)}
+.mbtn{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 12px 0 8px;border:2px dashed var(--sky);border-radius:99px;background:var(--cream);color:var(--blue);cursor:pointer;font:400 15px "ZCOOL KuaiLe","PingFang SC",sans-serif}
+.mbtn svg{width:24px;height:24px;transform-origin:50% 15%}
+.mbtn[aria-pressed="true"]{border-style:solid;border-color:var(--blue);background:var(--pinkl)}
+.mbtn[aria-pressed="true"] svg{animation:ring 1.6s ease-in-out infinite}
+@keyframes ring{0%,100%{transform:rotate(0)}20%{transform:rotate(14deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(6deg)}80%{transform:rotate(-3deg)}}
+@media(prefers-reduced-motion:reduce){.mbtn[aria-pressed="true"] svg{animation:none}}
+.mbtn:focus-visible{outline:3px dashed var(--blue);outline-offset:3px}
 .lk{border:0;background:none;color:var(--blue);text-decoration:underline;cursor:pointer;font-size:14px;padding:10px 4px;min-height:44px}
 #lov{background:rgba(249,233,223,.72);backdrop-filter:blur(3px)}
 .wxbg{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);pointer-events:none;z-index:0}
@@ -153,11 +161,11 @@ h1 i.s::before{content:"";position:absolute;left:2%;right:2%;top:-.04em;height:.
 @media(prefers-reduced-motion:reduce){.wxh .fl,.wxh .cl,.wxh .fog,.wxh .flash{animation:none}.wxh .fl{display:none}}
 .wxcap{position:absolute;top:0;z-index:0;width:30%;display:flex;flex-direction:column;gap:.2em;font:400 clamp(9px,2.1cqmin,15px)/1.3 "ZCOOL KuaiLe","PingFang SC",sans-serif;color:var(--blue);pointer-events:none}
 .wxcap.l{left:0;align-items:flex-start;text-align:left}.wxcap.r{right:0;align-items:flex-end;text-align:right}
-.wxcap .who{color:var(--red);white-space:nowrap}
+.wxcap .who{color:var(--rose);white-space:nowrap}
 .wxcap .tp{display:flex;align-items:center;gap:.3em}
 .wxcap.r .tp{flex-direction:row-reverse}
 .wxcap svg{width:clamp(30px,8cqmin,64px);height:clamp(30px,8cqmin,64px);flex:none}
-.wxcap b{font:400 clamp(26px,7.4cqmin,58px)/1 "Patrick Hand",sans-serif;color:var(--red);text-shadow:2px 2px 0 var(--cream)}
+.wxcap b{font:400 clamp(26px,7.4cqmin,58px)/1 "Patrick Hand",sans-serif;color:var(--rose);text-shadow:2px 2px 0 var(--cream)}
 .wxcap .lo{color:var(--mute);font-size:.92em;white-space:nowrap}
 .wxcap .lk{pointer-events:auto;font-size:1em;min-height:0;padding:2px 0;color:var(--blue)}
 .status{font-size:14px;color:var(--mute);margin-right:auto;align-self:center}
@@ -207,7 +215,7 @@ h1 i.s::before{content:"";position:absolute;left:2%;right:2%;top:-.04em;height:.
   </div></div>
   <footer class="foot">
     <p class="hint" id="hint" aria-live="polite"></p>
-    <div class="wb"><button class="wbtn" id="writeBtn" hidden><i><b id="writeTxt">写张卡片挂上树</b></i></button><button class="btn" id="editBtn" hidden>布置这棵树</button><button class="lk" id="outBtn" hidden>退出</button></div>
+    <div class="wb"><button class="wbtn" id="writeBtn" hidden><i><b id="writeTxt">写张卡片挂上树</b></i></button><button class="btn" id="editBtn" hidden>布置这棵树</button><button class="mbtn" id="musicBtn" type="button" aria-pressed="false" title="八音盒音乐"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5c-5 0-8 4-8 9v5l-3 4h22l-3-4v-5c0-5-3-9-8-9z" fill="#f7c21b" stroke="#2b3fb3" stroke-width="2" stroke-linejoin="round"/><circle cx="16" cy="26" r="2.6" fill="#2b3fb3"/><path d="M14 4.5h4" stroke="#2b3fb3" stroke-width="2" stroke-linecap="round"/></svg><span id="musicTxt">音乐</span></button><button class="lk" id="outBtn" hidden>退出</button></div>
     <p class="note" id="note" hidden></p>
   </footer>
 </div>
@@ -412,7 +420,7 @@ function renderWx(){const me=people.indexOf(myId),order=me===0?[1,0]:[0,1];
 $("wxL").addEventListener("click",e=>{if(e.target.id!=="wxWho")return;dayOpen=-1;modal("你是谁？","选一次就记住了。对方那边的天气会放在左边。",`<div class="row" style="justify-content:center">${people.map(p=>`<button class="btn" data-me="${esc(p)}">${esc(p)}</button>`).join("")}</div>`,"先不选")});
 const urlCache={};
 async function fillPhotos(root){for(const im of root.querySelectorAll("img[data-photo]")){const p=im.dataset.photo;if(!p)continue;
-  try{if(!urlCache[p]){const {data,error}=await sbc.storage.from("gifts").createSignedUrl(p,3600);if(error)throw error;urlCache[p]=data.signedUrl}im.src=urlCache[p]}catch(e){im.alt="照片没载入，刷新一下试试"}}}
+  try{if(!urlCache[p]){const {data,error}=await sbc.storage.from("gifts").createSignedUrl(p,3600);if(error)throw error;urlCache[p]=data.signedUrl}im.onerror=()=>{const d=document.createElement("span");d.className="bad";d.textContent="这张照片显示不了，换一张 JPG/PNG";im.replaceWith(d)};im.src=urlCache[p]}catch(e){im.alt="照片没载入，刷新一下试试"}}}
 
 function norm(d){d=d||{};
   const n=Math.min(MAXN,Math.max(1,parseInt(d.count)||17));
@@ -468,6 +476,38 @@ function tick(){
   if(prev!==null&&key!==prev){render();if(booted)loadTree().catch(()=>{})}
 }
 
+/* music box: Silent Night (Gruber, 1818, public domain), synthesised with Web Audio */
+const MB=(()=>{let ac=null,out=null,on=false,timer=null,t0=0,idx=0;
+  const B=.56;
+  const N={C4:60,D4:62,E4:64,F4:65,G4:67,A4:69,B4:71,C5:72,D5:74,E5:76,F5:77};
+  const mel=("G4 1.5,A4 .5,G4 1,E4 3,G4 1.5,A4 .5,G4 1,E4 3,D5 2,D5 1,B4 3,C5 2,C5 1,G4 3,"+
+    "A4 2,A4 1,C5 1.5,B4 .5,A4 1,G4 1.5,A4 .5,G4 1,E4 3,A4 2,A4 1,C5 1.5,B4 .5,A4 1,G4 1.5,A4 .5,G4 1,E4 3,"+
+    "D5 2,D5 1,F5 1.5,D5 .5,B4 1,C5 3,E5 3,C5 1.5,G4 .5,E4 1,G4 1.5,F4 .5,D4 1,C4 6").split(",").map(x=>{const [n,d]=x.split(" ");return [N[n],+d]});
+  const CH="CCCCGGCCFFCCFFCCGGCCCGCC".split(""),ROOT={C:48,G:43,F:41},FIFTH={C:55,G:50,F:48};
+  const hz=m=>440*Math.pow(2,(m-69)/12);
+  function ding(m,t,vol,len){const o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain(),g2=ac.createGain();
+    o.type="sine";o2.type="sine";o.frequency.value=hz(m);o2.frequency.value=hz(m)*4.02;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.006);g.gain.exponentialRampToValueAtTime(.0008,t+len);
+    g2.gain.setValueAtTime(0,t);g2.gain.linearRampToValueAtTime(vol*.18,t+.004);g2.gain.exponentialRampToValueAtTime(.0008,t+len*.3);
+    o.connect(g).connect(out);o2.connect(g2).connect(out);o.start(t);o2.start(t);o.stop(t+len+.05);o2.stop(t+len+.05)}
+  function init(){if(ac)return true;const A=window.AudioContext||window.webkitAudioContext;if(!A)return false;ac=new A();
+    out=ac.createGain();out.gain.value=.5;const dl=ac.createDelay(),fb=ac.createGain(),wet=ac.createGain();dl.delayTime.value=.23;fb.gain.value=.28;wet.gain.value=.22;
+    out.connect(ac.destination);out.connect(dl);dl.connect(fb).connect(dl);dl.connect(wet).connect(ac.destination);return true}
+  const EV=[];let pos=0;mel.forEach(([m,d])=>{EV.push([pos,m+12,.2,Math.max(1.2,d*B*1.6)]);pos+=d});
+  const LEN=pos+3;for(let b=0;b<CH.length;b++){const c=CH[b],x=b*3;EV.push([x,ROOT[c]+12,.11,2.2],[x+1,FIFTH[c]+12,.06,1.4],[x+2,FIFTH[c]+12,.06,1.4])}
+  EV.sort((a,b)=>a[0]-b[0]);
+  function pump(){if(!on)return;const horizon=ac.currentTime+1.2;
+    while(true){const e=EV[idx],t=t0+e[0]*B;if(t>horizon)break;ding(e[1],t,e[2],e[3]);idx++;if(idx>=EV.length){idx=0;t0+=LEN*B}}
+    timer=setTimeout(pump,300)}
+  return{get on(){return on},start(){if(!init())return false;ac.resume();if(on)return true;on=true;out.gain.cancelScheduledValues(ac.currentTime);out.gain.setValueAtTime(.5,ac.currentTime);t0=ac.currentTime+.15;idx=0;pump();return true},
+    stop(){on=false;clearTimeout(timer);if(ac){out.gain.setTargetAtTime(0,ac.currentTime,.15)}},
+    chime(){if(!init())return;ac.resume();const t=ac.currentTime+.02;if(!on)out.gain.setValueAtTime(.5,t);[84,88,91,96].forEach((m,k)=>ding(m,t+k*.09,.16,1.6))}}})();
+const chime=()=>{try{MB.chime()}catch(e){}};
+function setMusic(v){const ok=v?MB.start():(MB.stop(),true);const b=$("musicBtn");b.setAttribute("aria-pressed",String(!!v&&ok));$("musicTxt").textContent=v&&ok?"音乐开着":"音乐";store.set("xt-music",!!v&&ok)}
+$("musicBtn").onclick=()=>setMusic(!MB.on);
+if(store.get("xt-music",false)){const go=()=>{document.removeEventListener("pointerdown",go,true);document.removeEventListener("keydown",go,true);if(!MB.on)setMusic(true)};
+  document.addEventListener("pointerdown",go,true);document.addEventListener("keydown",go,true);$("musicTxt").textContent="点任意处继续放音乐"}
+
 let lastFocus=null,dayOpen=-1;
 function modal(h,meta,body,ok="收下啦"){lastFocus=document.activeElement;$("mh").textContent=h;$("mmeta").textContent=meta;$("mbody").innerHTML=body;$("mok").textContent=ok;$("mok").className=ok==="收下啦"?"btn pri":"btn";$("ov").classList.add("show");$("mok").focus()}
 function hide(){dayOpen=-1;$("ov").classList.remove("show");lastFocus&&lastFocus.focus()}
@@ -514,7 +554,7 @@ $("pile").addEventListener("click",e=>{const b=e.target.closest(".gift");if(!b)r
   const shake=msg=>{b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");hint(msg)};
   if(s.s==="lock"){if(canEdit)return showGift(i,true);return shake(`第 ${i+1} 份要到 ${whenStr(cfg,i)} 才能拆，${left(s.at)}，不许偷看。`)}
   if(s.s==="wait")return shake(`要按顺序拆哦，先拆第 ${firstUnopened()+1} 份。`);
-  if(s.s==="ready"){opened[s.g.id]=1;store.set("xt2-opened",opened);b.classList.add("open");b.classList.remove("ready");setTimeout(()=>{render();showGift(i)},550)}else showGift(i)});
+  if(s.s==="ready"){opened[s.g.id]=1;store.set("xt2-opened",opened);chime();b.classList.add("open");b.classList.remove("ready");setTimeout(()=>{render();showGift(i)},550)}else showGift(i)});
 $("close").onclick=hide;$("mok").onclick=hide;
 $("ov").addEventListener("click",e=>{if(e.target===$("ov"))hide()});
 
@@ -550,12 +590,13 @@ $("eov").addEventListener("change",async e=>{const t=e.target;
   try{const b=await shrink(fl),ext=b.type==="image/jpeg"?"jpg":(fl.name.split(".").pop()||"img").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,5)||"img";
     const path=`day${i+1}-${Date.now().toString(36)}.${ext}`;const {error}=await sbc.storage.from("gifts").upload(path,b,{contentType:b.type||"application/octet-stream",upsert:false});if(error)throw error;
     draft.gifts[i].asset=path;edRender();$("estat").textContent="照片已上传，记得点保存。"}
-  catch(err){$("estat").textContent="上传没成功："+(err&&err.message||"请再试一次")}});
+  catch(err){$("estat").textContent=(err&&/HEIC/.test(err.message)?"":"上传没成功：")+(err&&err.message||"请再试一次")}});
 $("eov").addEventListener("click",e=>{const t=e.target;
   if(t.dataset.rm!==undefined){draft.gifts[+t.dataset.rm].asset="";edRender()}
   if(t===$("eov"))closeEditor()});
-async function shrink(f){try{const bm=await createImageBitmap(f),k=Math.min(1,1800/Math.max(bm.width,bm.height));
-  if(k===1&&f.size<1.5e6)return f;const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);
+async function shrink(f){let bm;try{bm=await createImageBitmap(f)}catch(e){throw new Error("这个浏览器认不出这张照片的格式（iPhone 的 HEIC 常这样）。请换成 JPG/PNG 再传，或者用 Safari 打开网站上传，Safari 会自动转换。")}
+  try{const k=Math.min(1,1800/Math.max(bm.width,bm.height));
+  if(k===1&&f.size<1.5e6&&/^image\/(jpeg|png|webp|gif)$/.test(f.type))return f;const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);
   return await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(),"image/jpeg",.86))}catch(e){return f}}
 async function saveAll(c,ppl){const data={title:c.title,sub:c.sub,start:c.start,time:c.time,tzo:c.tzo,count:c.count,people:ppl,places:draft.places};
   let r=await sbc.from("settings").upsert({id:1,data});if(r.error)throw r.error;
