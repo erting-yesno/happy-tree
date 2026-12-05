@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>圣诞礼盒树</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Bevan&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+/* VOICE sweet, hand-made, a little folk-art: a gouache Christmas card shared by two people
+   IDEA an advent tree: one ribbon card per day that both people write on; one present per day below, opened in order
+   PICTURE outlined green tree, red-edged pink ribbons, cobalt-lined doves with blue bows, yellow sparkle stars on blush paper
+   COLOUR blush #f9e9df ground, pink #f6a8bd, red line #e3262f, cobalt #2b3fb3, sky #9cbcf0, sun yellow #f7c21b, cream #fffaf0, leaf green #7db88b
+   TYPE Bevan wide serif title, outlined, with snow caps (like a snowy poster), ZCOOL KuaiLe hand lettering, Patrick Hand digits, system sans body
+   LAYOUT title + ribbon countdown on top; tree centred with day-cards hanging; 19 presents in rows at its foot; editor as a card */
+:root{color-scheme:light;--bg:#f9e9df;--ink:#3b2b3a;--mute:#6e5a68;--red:#e3262f;--pink:#f6a8bd;--pinkl:#fbd1db;--blue:#2b3fb3;--sky:#9cbcf0;--yel:#f7c21b;--cream:#fffaf0;--line:#efcfc9}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+html,body{height:100%}
+.scene{position:relative;overflow:hidden;height:100vh;height:100svh;display:grid;grid-template:"top" auto "stage" minmax(0,1fr) "foot" auto/minmax(0,1fr)}
+.sw{grid-area:stage;position:relative;z-index:1;min-height:0;container-type:size;display:grid;place-items:center}
+.foot{grid-area:foot;position:relative;z-index:2;text-align:center;padding:2px 16px clamp(8px,1.8vh,18px)}
+.paper{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.top{grid-area:top;position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:6px 28px;padding:clamp(10px,2.4vh,30px) max(4vw,16px) 0}
+h1{font-family:"Bevan",Rockwell,Georgia,serif;font-weight:400;font-size:clamp(28px,min(8.6vw,6.2vh),74px);line-height:1.14;margin:0;letter-spacing:.03em;text-transform:uppercase}
+h1>span{display:block;white-space:nowrap}
+h1 i{font-style:normal;position:relative;display:inline-block}
+h1 .m i{color:#9fd0aa;text-shadow:0.03em 0em 0 #2e6b4a,-0.03em 0em 0 #2e6b4a,0em 0.03em 0 #2e6b4a,0em -0.03em 0 #2e6b4a,0.022em 0.022em 0 #2e6b4a,-0.022em 0.022em 0 #2e6b4a,0.022em -0.022em 0 #2e6b4a,-0.022em -0.022em 0 #2e6b4a,0.055em 0.055em 0 #2e6b4a}
+h1 .c i{color:#f6a8bd;text-shadow:0.03em 0em 0 var(--red),-0.03em 0em 0 var(--red),0em 0.03em 0 var(--red),0em -0.03em 0 var(--red),0.022em 0.022em 0 var(--red),-0.022em 0.022em 0 var(--red),0.022em -0.022em 0 var(--red),-0.022em -0.022em 0 var(--red),0.055em 0.055em 0 var(--red)}
+h1 i.s::before{content:"";position:absolute;left:2%;right:2%;top:-.04em;height:.24em;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%2034%22%3E%3Cpath%20d%3D%22M3%2022C1%2012%2010%206%2018%2011C21%202%2035%201%2040%209C46%202%2058%203%2062%2010C68%204%2081%205%2085%2013C93%2010%20100%2017%2097%2024C90%2027%2084%2024%2080%2026C79%2033%2071%2033%2070%2026C62%2029%2056%2025%2050%2028C44%2030%2038%2025%2030%2028C24%2030%2020%2024%2014%2027C9%2029%204%2027%203%2022Z%22%20fill%3D%22%23fff%22%20stroke%3D%22%233b2b3a%22%20stroke-width%3D%222.6%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") center/100% 100% no-repeat;z-index:1}
+.name{margin:4px 0 0;font:400 clamp(18px,min(3.6vw,3vh),28px)/1.2 "ZCOOL KuaiLe","PingFang SC",sans-serif;color:#ec6f98;letter-spacing:.04em}
+.sub{margin:4px 0 0;line-height:1.4;color:var(--blue);font-family:"ZCOOL KuaiLe","PingFang SC",sans-serif;font-size:15px}
+.cdlab{font-size:13px;color:var(--blue);margin-bottom:6px;font-family:"ZCOOL KuaiLe","PingFang SC",sans-serif}
+.cd{display:flex;align-items:baseline;gap:4px;background:var(--pinkl);border:2px solid var(--red);border-radius:6px;padding:6px 18px 4px;color:var(--red);font:400 15px "ZCOOL KuaiLe","PingFang SC",sans-serif;white-space:nowrap;transform:rotate(-1.5deg)}
+.cd b{font:400 clamp(24px,min(4.4vw,4vh),38px)/1 "Patrick Hand",sans-serif;font-variant-numeric:tabular-nums;margin-left:8px}
+.cd b:first-child{margin-left:0}
+.stage{position:relative;width:min(100cqw - 8px,100cqh);aspect-ratio:1}
+.tree{position:absolute;left:10.5263%;top:0;width:78.9474%;height:89.4737%}
+.ground{position:absolute;left:-2%;right:-2%;bottom:-1%;height:16%;background:var(--pinkl);border-radius:50%;opacity:.75}
+#pile{position:absolute;inset:0;z-index:3;pointer-events:none}
+.wb{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:center;padding-top:2px}
+.wbtn{border:0;background:none;padding:0;cursor:pointer;transform:rotate(-2deg);transition:transform .2s;filter:drop-shadow(2px 0 0 var(--red)) drop-shadow(-2px 0 0 var(--red)) drop-shadow(0 2px 0 var(--red)) drop-shadow(0 -2px 0 var(--red))}
+.wbtn i{display:block;font-style:normal;background:var(--pink);clip-path:polygon(0 0,100% 0,92% 50%,100% 100%,0 100%,8% 50%);padding:11px 44px 9px}
+.wbtn b{font:400 19px/1.2 "ZCOOL KuaiLe","PingFang SC",sans-serif;color:var(--red);white-space:nowrap}
+.wbtn b::before,.wbtn b::after{content:"♥";font-size:.7em;color:var(--cream);margin:0 8px;vertical-align:2px}
+.wbtn:hover{transform:rotate(0) scale(1.05)}
+.wbtn:focus-visible{outline:3px dashed var(--blue);outline-offset:6px}
+.hint{text-align:center;margin:0 auto 4px;max-width:720px;text-wrap:balance;color:var(--red);font:400 17px/1.4 "ZCOOL KuaiLe","PingFang SC",sans-serif;min-height:1.4em}
+.tree>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.glowb{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.25}}
+.dove{transform-box:fill-box;transform-origin:center}
+@keyframes flap{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.tag{position:absolute;width:11.5%;transform:translateX(-50%);border:0;padding:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;z-index:2;color:var(--red)}
+.tag::before{content:"";width:1.5px;height:10px;background:var(--blue)}
+.tag span{display:block;width:100%;transform:rotate(var(--r));transform-origin:50% 0;transition:transform .25s;filter:drop-shadow(1.6px 0 0 var(--red)) drop-shadow(-1.6px 0 0 var(--red)) drop-shadow(0 1.6px 0 var(--red)) drop-shadow(0 -1.6px 0 var(--red))}
+.tag i{display:block;font-style:normal;background:var(--pink);font:400 clamp(8.5px,2.2vw,15px)/1.15 "ZCOOL KuaiLe","PingFang SC",sans-serif;text-align:center;padding:4px 11% 3px;overflow:hidden;clip-path:polygon(0 0,100% 0,90% 50%,100% 100%,0 100%,10% 50%);white-space:nowrap}
+.tag s{display:block;text-decoration:none;font-size:.8em;line-height:1.1;min-height:1.1em;color:var(--red)}
+.tag.empty-day s{color:#c97a8c}
+.tag.today i{background:var(--yel)}
+.tag.today span{animation:sway 2.2s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.tag.fut{cursor:default}
+.tag.fut span{filter:drop-shadow(1.4px 0 0 #e7a3ae) drop-shadow(-1.4px 0 0 #e7a3ae) drop-shadow(0 1.4px 0 #e7a3ae) drop-shadow(0 -1.4px 0 #e7a3ae)}
+.tag.fut i{background:var(--cream);color:#d58d9a}
+.tag.fut::before{background:#9aa6dd}
+.tag:hover span{transform:rotate(0) scale(1.08)}
+.tag:focus-visible{outline:3px dashed var(--blue);outline-offset:4px}
+.gift{position:absolute;pointer-events:auto;border:0;background:none;padding:0;cursor:pointer;color:var(--ink)}
+.gift svg{width:100%;display:block;overflow:visible}
+.gift .lid{transition:transform .55s cubic-bezier(.3,1.6,.5,1);transform-origin:8px 30px}
+.gift.open .lid{transform:translate(-6px,-22px) rotate(-16deg)}
+.gift .no{position:absolute;left:50%;top:79%;transform:translate(-50%,-50%);min-width:1.6em;padding:0 .3em;border-radius:1em;background:var(--cream);border:1.5px solid var(--blue);color:var(--blue);font:400 clamp(10px,1.8vw,15px)/1.4 "Patrick Hand",sans-serif;pointer-events:none}
+.gift.ready svg{animation:bob 1.8s ease-in-out infinite;filter:drop-shadow(0 0 6px #ffe066) drop-shadow(0 0 3px #fff3a8)}
+.gift.open .no{background:var(--pinkl)}
+.gift:focus-visible{outline:3px dashed var(--blue);outline-offset:4px;border-radius:10px}
+.gift.shake svg{animation:shake .4s}
+@keyframes bob{0%,100%{transform:none}50%{transform:translateY(-6px)}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media (prefers-reduced-motion:reduce){.glowb,.dove,.gift.ready svg,.tag.today span{animation:none}.gift .lid,.tag span{transition:none}}
+.empty{position:relative;color:var(--mute);padding:40px 8px 8px;text-align:center}
+.note{color:var(--mute);font-size:13px;margin:6px auto 0;max-width:640px}
+.btn{min-height:44px;padding:0 20px;border-radius:8px;border:2px solid var(--blue);background:var(--cream);cursor:pointer;white-space:nowrap;color:var(--blue);font-family:"ZCOOL KuaiLe","PingFang SC",sans-serif;font-size:17px}
+.btn:hover{background:#fff}
+.btn:disabled{opacity:.6;cursor:default}
+.btn:focus-visible,.x:focus-visible{outline:3px dashed var(--blue);outline-offset:3px}
+.btn.pri{background:var(--red);border-color:var(--red);color:var(--cream)}
+.ov{position:fixed;inset:0;background:rgba(59,43,58,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.ov.show{display:flex}
+.card{position:relative;width:min(480px,100%);max-height:calc(100% - 8px);overflow:auto;background:var(--cream);color:var(--ink);border:2.5px solid var(--red);border-radius:16px;padding:24px 22px 20px;box-shadow:6px 6px 0 var(--pink)}
+.card h2{font:400 32px/1.15 "ZCOOL KuaiLe","PingFang SC",sans-serif;margin:0 44px 4px 0;color:var(--red)}
+.card .meta{font-size:14px;color:var(--blue)}
+.card p{font-size:17px;margin:12px 0 4px;white-space:pre-wrap;overflow-wrap:anywhere}
+.photo{margin:18px auto 4px;background:#fff;padding:12px 12px 14px;border:2px solid var(--pink);border-radius:6px;box-shadow:4px 5px 0 var(--pinkl);transform:rotate(-1.5deg);max-width:420px}
+.photo .pic{border-radius:3px;overflow:hidden;background:var(--pinkl)}
+.photo .cap{font:400 clamp(19px,4.6vw,23px)/1.45 "ZCOOL KuaiLe","PingFang SC",sans-serif;color:var(--red);text-align:center;margin:12px 4px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.photo img{display:block;width:100%;max-height:56vh;object-fit:contain;background:#fff}
+.ph{display:grid;place-items:center;height:150px;color:var(--mute);font-size:15px;text-align:center;padding:16px}
+.msgs{margin-top:14px;display:grid;gap:12px}
+.msg{background:#fff;border:2px solid var(--pink);border-radius:12px;padding:10px 14px 12px}
+.msg .who{font-size:13px;color:var(--blue)}
+.msg .txt{font:400 clamp(20px,5vw,24px)/1.4 "ZCOOL KuaiLe","PingFang SC",sans-serif;color:var(--red);white-space:pre-wrap;overflow-wrap:anywhere;margin-top:2px}
+.msg.blank .txt{color:#c9a3ad;font-size:17px}
+.write label{display:block;font-size:14px;color:var(--blue);margin:16px 0 6px}
+.write textarea{width:100%;min-height:90px;resize:vertical;font-size:17px;padding:10px 12px;border:2px solid var(--pink);border-radius:12px;background:#fff}
+.write textarea:focus{outline:none;border-color:var(--red)}
+.row{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin-top:16px;flex-wrap:wrap}
+.x{position:absolute;top:10px;right:8px;width:44px;height:44px;border:0;background:none;font-size:28px;cursor:pointer;color:var(--red);border-radius:50%}
+.ed{width:min(680px,100%)}
+.ed h3{font:400 19px "ZCOOL KuaiLe","PingFang SC",sans-serif;color:var(--blue);margin:22px 0 8px}
+.ed label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+.ed input[type=text],.ed input[type=date],.ed input[type=time],.ed input[type=number],.ed select,.ed textarea{width:100%;font-size:16px;padding:9px 11px;border:1.5px solid #d9b3b3;border-radius:10px;background:#fff;color:var(--ink)}
+.ed textarea{min-height:56px;resize:vertical}
+.three{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+.sm{min-height:44px;min-width:44px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;padding:0 12px}
+.gi{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px 14px;padding:12px;border:1.5px solid var(--line);border-radius:14px;background:#fff;margin-bottom:10px}
+.gi h4{margin:0;font:400 17px "ZCOOL KuaiLe","PingFang SC",sans-serif;color:var(--red)}
+.th{width:84px;height:84px;border-radius:10px;background:var(--pinkl);overflow:hidden;display:grid;place-items:center;font-size:13px;color:var(--mute);text-align:center}
+.th img{width:100%;height:100%;object-fit:cover}
+.gi .acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.file{position:relative;overflow:hidden;display:inline-flex;align-items:center}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.login{width:min(400px,100%)}
+.login label{display:block;font-size:14px;color:var(--blue);margin:14px 0 4px}
+.login input{width:100%;font-size:17px;padding:10px 12px;border:2px solid var(--pink);border-radius:12px;background:#fff}
+.login input:focus{outline:none;border-color:var(--red)}
+.lk{border:0;background:none;color:var(--blue);text-decoration:underline;cursor:pointer;font-size:14px;padding:10px 4px;min-height:44px}
+#lov{background:rgba(249,233,223,.72);backdrop-filter:blur(3px)}
+.wx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%;max-width:520px;border:2px solid var(--blue);border-radius:12px;background:var(--cream);overflow:hidden;transform:rotate(.6deg)}
+.wx>div{display:flex;align-items:center;gap:8px;padding:7px 10px;min-width:0}
+.wx>div+div{border-left:2px dashed var(--sky)}
+.wx .them{background:var(--pinkl)}
+.wx svg{width:clamp(34px,5vh,44px);height:clamp(34px,5vh,44px);flex:none}
+.wx b{font:400 clamp(24px,3.4vh,30px)/1 "Patrick Hand",sans-serif;color:var(--red)}
+.wx .lb{font-size:12px;line-height:1.35;color:var(--blue);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wx .them .lb:first-child{color:var(--red)}
+.wx .ds{font-size:13px;color:var(--ink)}
+.wxwho{grid-column:1/-1;border-top:2px dashed var(--sky);padding:2px 10px!important;justify-content:center}
+.status{font-size:14px;color:var(--mute);margin-right:auto;align-self:center}
+.sticky{position:sticky;bottom:-20px;background:var(--cream);padding:10px 0 4px;margin-top:8px}
+@media(min-width:800px) and (min-aspect-ratio:5/4){.scene{grid-template:"top stage" minmax(0,1fr) "foot stage" minmax(0,1fr)/minmax(300px,34%) minmax(0,1fr)}.top{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;justify-content:flex-end;padding:24px 0 0 max(4vw,24px)}h1{font-size:clamp(30px,min(3vw,8vh),72px)}.sub{font-size:16px}.foot{text-align:left;padding:10px 0 clamp(16px,4vh,40px) max(4vw,24px)}.hint{text-align:left;margin:0 0 10px}.wb{justify-content:flex-start}.note{margin:10px 0 0}.sw{padding:12px 0}}
+@media(max-width:600px){.top{align-items:flex-start}.gi{grid-template-columns:64px minmax(0,1fr)}.th{width:64px;height:64px}}
+</style>
+</head>
+<body>
+<div class="scene" id="scene">
+  <svg class="paper" viewBox="0 0 1200 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .35  0 0 0 0 .3  0 0 0 .5 0"/></filter></defs>
+    <g id="sparkles"></g>
+    <rect width="1200" height="1000" filter="url(#grain)" opacity=".22"/>
+  </svg>
+  <header class="top">
+    <div class="tt">
+      <h1 aria-label="Merry Christmas"><span class="m" aria-hidden="true"><i class="s">M</i><i>e</i><i>r</i><i class="s">r</i><i>y</i></span><span class="c" aria-hidden="true"><i class="s">C</i><i>h</i><i>r</i><i class="s">i</i><i>s</i><i>t</i><i class="s">m</i><i>a</i><i class="s">s</i></span></h1>
+      <p class="name" id="title">圣诞礼盒树</p>
+      <p class="sub" id="sub">正在把树搬进来…</p>
+    </div>
+    <div id="cdwrap" hidden>
+      <div class="cdlab" id="cdlab">下一份礼物还有</div>
+      <div class="cd"><b id="cdD">0</b>天<b id="cdH">00</b>时<b id="cdM">00</b>分<b id="cdS">00</b>秒</div>
+    </div>
+    <div class="wx" id="wx" aria-live="off"></div>
+  </header>
+  <div class="sw"><div class="stage" id="stage">
+  <div class="ground"></div>
+  <div class="tree" id="tree">
+    <svg viewBox="0 0 600 680" aria-hidden="true">
+      <defs><radialGradient id="halo"><stop offset="0" stop-color="#fff3a8"/><stop offset="1" stop-color="#ffe066" stop-opacity="0"/></radialGradient></defs>
+      <path d="M276 568 Q278 620 270 664 Q300 670 330 664 Q322 620 324 568Z" fill="#c98a5a" stroke="#8a4a2a" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M290 590 q4 30 0 62 M308 584 q-3 34 2 70" stroke="#a66a40" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <g id="tiers"></g>
+      <g id="ribbons"></g>
+      <g id="lights"></g>
+      <g id="balls"></g>
+      <g id="star"></g>
+      <g id="doves"></g>
+    </svg>
+    <div id="tags"></div>
+  </div>
+  <div id="pile"></div>
+  </div></div>
+  <footer class="foot">
+    <p class="hint" id="hint" aria-live="polite"></p>
+    <div class="wb"><button class="wbtn" id="writeBtn" hidden><i><b id="writeTxt">写张卡片挂上树</b></i></button><button class="btn" id="editBtn" hidden>布置这棵树</button><button class="lk" id="outBtn" hidden>退出</button></div>
+    <p class="note" id="note" hidden></p>
+  </footer>
+</div>
+
+<div class="ov show" id="lov" role="dialog" aria-modal="true" aria-labelledby="lh">
+  <form class="card login" id="lform" autocomplete="on">
+    <h2 id="lh">敲敲门</h2>
+    <div class="meta" id="lmeta">输入只有我们知道的口令，就能进来看树。</div>
+    <div id="lviewer"><label for="lcode">口令</label><input type="password" id="lcode" autocomplete="current-password" required minlength="6"></div>
+    <div id="ladmin" hidden><label for="lemail">邮箱</label><input type="email" id="lemail" autocomplete="username"><label for="lpw">密码</label><input type="password" id="lpw" autocomplete="current-password"></div>
+    <div class="row"><span class="status" id="lstat"></span><button class="btn pri" type="submit" id="lgo">进门</button></div>
+    <button class="lk" type="button" id="lswap">我是布置这棵树的人</button>
+  </form>
+</div>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mh">
+  <div class="card" id="mcard">
+    <button class="x" id="close" aria-label="关闭">×</button>
+    <h2 id="mh"></h2>
+    <div class="meta" id="mmeta"></div>
+    <div id="mbody"></div>
+    <div class="row" id="mrow"><button class="btn pri" id="mok">收下啦</button></div>
+  </div>
+</div>
+
+<div class="ov" id="eov" role="dialog" aria-modal="true" aria-labelledby="eh">
+  <div class="card ed">
+    <button class="x" id="eclose" aria-label="关闭">×</button>
+    <h2 id="eh">布置这棵树</h2>
+    <div class="meta">保存后，所有打开这个链接的人都会看到。</div>
+    <label for="eTitle">树的名字</label>
+    <input type="text" id="eTitle" maxlength="30">
+    <div class="three"><div><label for="eP0">我的名字</label><input type="text" id="eP0" maxlength="12"></div><div><label for="eC0">我在哪</label><select id="eC0"></select></div><div><label for="eP1">TA 的名字</label><input type="text" id="eP1" maxlength="12"></div><div><label for="eC1">TA 在哪</label><select id="eC1"></select></div></div>
+    <label for="eSub">写一句开场白（可以不填）</label>
+    <input type="text" id="eSub" maxlength="80">
+    <h3>每天一份</h3>
+    <div class="three">
+      <div><label for="eStart">第 1 天是哪天</label><input type="date" id="eStart"></div>
+      <div><label for="eTime">每天几点解锁</label><input type="time" id="eTime"></div>
+      <div><label for="eTz">按哪里的时间</label><select id="eTz"><option value="540">韩国时间</option><option value="480">中国时间</option><option value="-300">美东时间</option><option value="-360">美中时间</option><option value="-480">美西时间</option></select></div>
+      <div><label for="eCount">一共几天（1–19）</label><input type="number" id="eCount" min="1" max="19" inputmode="numeric"></div>
+    </div>
+    <p class="meta" id="eWhen"></p>
+    <h3>每天的礼物</h3>
+    <div id="eGifts"></div>
+    <div class="row sticky"><span class="status" id="estat"></span><button class="btn" id="ecancel">取消</button><button class="btn pri" id="esave">保存</button></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const RED="#e3262f",BLUE="#2b3fb3",PINK="#f6a8bd",PINKL="#fbd1db",SKY="#9cbcf0",YEL="#f7c21b",CREAM="#fffaf0";
+/* box: [body, ribbon, dots or "", outline] */
+const BOX=[[PINK,RED,CREAM,RED],[CREAM,SKY,PINK,BLUE],[YEL,RED,"",RED],[SKY,PINK,CREAM,BLUE],[RED,PINKL,"","#a5141d"],[PINKL,BLUE,CREAM,BLUE]];
+const W=[110,96,104,92,114,100,98];
+const H=[1,.75,.9,.7,.85,.8,.95];
+/* where each day's card hangs (tree coords 600x680) */
+const SLOTS=[[300,122],[300,196],[262,250],[338,250],[226,306],[300,306],[374,306],[264,370],[336,370],[160,420],[230,420],[300,420],[370,420],[440,420],[195,486],[265,486],[335,486],[405,486],[300,546]];
+const MAXN=SLOTS.length;
+const SPREAD=[4,11,1,15,7,13,2,9,17,5,10,0,14,8,18,3,12,6,16];
+const yr=new Date().getFullYear();
+let cfg=null,db=null,assets=null,user=null,canEdit=false,canWrite=false,myId="",opened=store.get("xt2-opened",{}),draft=null,demo=false,notes={};
+let sd=29;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+const f=n=>n.toFixed(1);
+const j=(n,a=2.5)=>f(n+(rnd()*2-1)*a);
+
+/* sparkles on the paper */
+function burst(x,y,r,c){let d="";for(let i=0;i<8;i++){const a=i*Math.PI/4+rnd()*.15,L=i%2?r*.55:r;d+=`M${f(x)} ${f(y)}L${f(x+Math.cos(a)*L)} ${f(y+Math.sin(a)*L)}`}return `<path d="${d}" stroke="${c}" stroke-width="${f(r/7)}" stroke-linecap="round"/>`}
+function four(x,y,r,c){return `<path d="M${x} ${y-r} Q${x+r*.12} ${y-r*.12} ${x+r*.55} ${y} Q${x+r*.12} ${y+r*.12} ${x} ${y+r} Q${x-r*.12} ${y+r*.12} ${x-r*.55} ${y} Q${x-r*.12} ${y-r*.12} ${x} ${y-r}Z" fill="${c}"/>`}
+let spk="";
+[[90,110,38],[1110,110,40],[90,900,38],[1110,900,40]].forEach(([x,y,r])=>spk+=burst(x,y,r,YEL));
+for(let i=0;i<26;i++){const x=40+rnd()*1120,y=40+rnd()*920,k=rnd();spk+=k<.35?four(x,y,10+rnd()*12,YEL):k<.55?burst(x,y,7+rnd()*6,YEL):`<circle cx="${f(x)}" cy="${f(y)}" r="${f(3+rnd()*4)}" fill="${k<.8?YEL:CREAM}"/>`}
+$("sparkles").innerHTML=spk;
+
+/* tree tiers: scalloped, outlined */
+const TI=[[330,590,262],[232,462,212],[146,336,160],[66,212,104]];
+let tz="";
+TI.forEach(([a,b,w])=>{
+  const n=Math.max(3,Math.round(w/52)),sw=2*w/n;
+  let d=`M${j(300,1)} ${a} C${j(300-w*.25)} ${f(a+(b-a)*.35)} ${j(300-w*.85)} ${f(b-(b-a)*.12)} ${j(300-w)} ${j(b)}`;
+  for(let k=0;k<n;k++){const x0=300-w+sw*k,x1=x0+sw;d+=` Q${j(x0+sw/2)} ${j(b+26,3)} ${j(x1,1.5)} ${j(b,2)}`}
+  d+=` C${j(300+w*.85)} ${f(b-(b-a)*.12)} ${j(300+w*.25)} ${f(a+(b-a)*.35)} 300 ${a}Z`;
+  tz+=`<path d="${d}" fill="#7db88b" stroke="#2e6b4a" stroke-width="3.2" stroke-linejoin="round"/>`;
+  let br="";for(let k=0;k<n;k++){const cx=300-w+sw*(k+.5);br+=`M${f(cx-sw*.28)} ${f(b+2)} Q${f(cx)} ${f(b+14)} ${f(cx+sw*.28)} ${f(b+2)}`}
+  for(let k=0;k<Math.round(w/14);k++){const t=.3+rnd()*.6,yy=a+(b-a)*t,hw=w*(t*.95),x=300+(rnd()*2-1)*hw*.8;br+=`M${f(x)} ${f(yy)} q${f(5+rnd()*5)} ${f(4+rnd()*4)} ${f(10+rnd()*6)} ${f(2+rnd()*3)}`}
+  tz+=`<path d="${br}" stroke="#4f9566" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  tz+=`<path d="M${f(300-w*.55)} ${f(b-(b-a)*.2)} q${f(w*.15)} ${f(-(b-a)*.25)} ${f(w*.35)} ${f(-(b-a)*.5)}" stroke="#b5dcbc" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+});
+$("tiers").innerHTML=tz;
+
+/* pink ribbon swags */
+const RS=[[430,157,1]];
+$("ribbons").innerHTML=RS.map(([y,w,s])=>{const a=300-w,b=300+w,d=`M${a} ${y-s*16} C${f(a+w*.5)} ${y+30} ${f(b-w*.6)} ${y+36} ${b} ${y+s*16}`;
+  return `<path d="${d}" stroke="${RED}" stroke-width="17" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${PINK}" stroke-width="12" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#fde3ea" stroke-width="1.6" fill="none" transform="translate(0 -3)" stroke-dasharray="26 10"/>`}).join("");
+
+/* string lights */
+const LS=[[132,36],[230,57],[330,149],[528,185]];
+let lt="";
+LS.forEach(([y,w],i)=>{const a=300-w,b=300+w,s=i%2?1:-1,d=`M${a} ${y-s*6} Q300 ${y+44} ${b} ${y+s*6}`;
+  lt+=`<path d="${d}" stroke="${BLUE}" stroke-width="1.8" fill="none"/>`;
+  const m=Math.max(3,Math.round(w/24));
+  for(let k=1;k<m;k++){const t=k/m,x=(1-t)*(1-t)*a+2*t*(1-t)*300+t*t*b,yy=(1-t)*(1-t)*(y-s*6)+2*t*(1-t)*(y+44)+t*t*(y+s*6),c=[YEL,PINK,SKY,YEL][(k+i)%4];
+    lt+=`<circle class="glowb" style="animation-delay:-${((k*7+i*3)%8)/3.3}s" cx="${f(x)}" cy="${f(yy+9)}" r="12" fill="url(#halo)"/><rect x="${f(x-2.5)}" y="${f(yy)}" width="5" height="4" fill="${BLUE}"/><ellipse cx="${f(x)}" cy="${f(yy+10)}" rx="4.2" ry="6.2" fill="${c}" stroke="${BLUE}" stroke-width="1.5"/>`}});
+$("lights").innerHTML=lt;
+
+/* baubles */
+const BA=[[275,128,10,0],[333,214,12,1],[222,322,13,2],[392,320,13,0],[146,430,14,1],[459,428,12,1],[107,548,15,2],[196,560,13,0],[414,556,13,2],[493,548,15,0]];
+$("balls").innerHTML=BA.map(([x,y,r,t])=>{const cap=`<line x1="${x}" y1="${y-r-12}" x2="${x}" y2="${y-r}" stroke="${BLUE}" stroke-width="1.4"/><rect x="${f(x-r*.35)}" y="${y-r-5}" width="${f(r*.7)}" height="6" rx="1.5" fill="${YEL}" stroke="${BLUE}" stroke-width="1.3"/>`;
+  if(t===0)return cap+`<circle cx="${x}" cy="${y}" r="${r}" fill="${PINK}" stroke="${RED}" stroke-width="2"/><path d="M${f(x-r*.45)} ${f(y-r*.35)} q${f(r*.2)} ${f(-r*.25)} ${f(r*.45)} ${f(-r*.3)}" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  if(t===1)return cap+`<circle cx="${x}" cy="${y}" r="${r}" fill="${CREAM}" stroke="${BLUE}" stroke-width="2"/><path d="M${x-r+2} ${y} q${f(r/2)} ${f(-r/3)} ${r-2} 0 t${r-2} 0" stroke="${SKY}" stroke-width="2.4" fill="none"/>`;
+  return cap+`<circle cx="${x}" cy="${y}" r="${r}" fill="${RED}" stroke="#a5141d" stroke-width="2"/><circle cx="${f(x-r*.3)}" cy="${f(y-r*.3)}" r="${f(r*.22)}" fill="${PINKL}"/>`}).join("");
+
+/* star */
+$("star").innerHTML=burst(300,52,46,YEL).replace('stroke-width="6.6"','stroke-width="7"')+`<circle cx="300" cy="52" r="10" fill="${YEL}"/>`;
+
+/* doves */
+function dove(x,y,s,flip,delay){return `<g class="dove" style="animation-delay:${delay}s"><g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})">
+<path d="M-32 2 L-56 -10 L-50 2 L-58 12 L-34 8Z" fill="${CREAM}" stroke="${BLUE}" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M-36 4 C-14 -14 24 -14 40 -4 C44 -12 56 -12 58 -4 L66 -1 L57 2 C52 12 30 18 0 14 C-16 13 -30 10 -36 4Z" fill="${CREAM}" stroke="${BLUE}" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M2 -6 C-12 -40 10 -62 30 -56 C40 -52 30 -40 34 -30 C30 -22 22 -12 18 -4Z" fill="${CREAM}" stroke="${BLUE}" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M8 -20 q8 -6 14 0 M6 -32 q9 -6 16 0 M10 -44 q8 -5 14 0 M-20 6 q8 -5 14 1 M-4 8 q8 -5 14 1" stroke="${BLUE}" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<circle cx="50" cy="-5" r="2" fill="${BLUE}"/>
+<path d="M40 0 c-8 -8 -12 2 0 2 c-6 8 6 10 4 0 M40 2 l-6 10 M42 2 l4 11" stroke="${SKY}" stroke-width="2.4" fill="none" stroke-linecap="round"/></g></g>`}
+$("doves").innerHTML=dove(150,318,.62,false,0)+dove(492,444,.66,true,-2);
+
+/* gifts */
+function giftSVG(c,h){
+  const top=Math.round(100-62*h),ol=c[3];
+  let dots="";if(c[2]){for(let yy=top+24;yy<92;yy+=14)for(let xx=18+((yy/14)%2)*8;xx<86;xx+=16){if(xx>40&&xx<60)continue;dots+=`<circle cx="${xx}" cy="${yy}" r="2.6" fill="${c[2]}"/>`}}
+  return `<svg viewBox="0 0 100 104" aria-hidden="true"><ellipse cx="50" cy="99" rx="44" ry="4.5" fill="#e3b3ad" opacity=".55"/>
+  <path d="M10 ${top+14} L90 ${top+14} L89 97 L11 97Z" fill="${c[0]}" stroke="${ol}" stroke-width="2.6" stroke-linejoin="round"/>${dots}
+  <path d="M43 ${top+14} H57 V97 H43Z" fill="${c[1]}" stroke="${ol}" stroke-width="2.2" stroke-linejoin="round"/>
+  <g class="lid"><path d="M5 ${top} L95 ${top+1} L94 ${top+16} L6 ${top+15}Z" fill="${c[0]}" stroke="${ol}" stroke-width="2.6" stroke-linejoin="round"/><path d="M42 ${top} H58 V${top+16} H42Z" fill="${c[1]}" stroke="${ol}" stroke-width="2.2"/>
+  <path d="M50 ${top} C36 ${top-24} 18 ${top-14} 46 ${top+1}Z" fill="${c[1]}" stroke="${ol}" stroke-width="2.2" stroke-linejoin="round"/><path d="M50 ${top} C64 ${top-24} 82 ${top-14} 54 ${top+1}Z" fill="${c[1]}" stroke="${ol}" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M38 ${top-10} q4 -4 8 2 M62 ${top-10} q-4 -4 -8 2" stroke="${ol}" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="50" cy="${top}" r="5" fill="${c[1]}" stroke="${ol}" stroke-width="2.2"/></g></svg>`}
+const pad=n=>String(n).padStart(2,"0");
+const TZ={"540":"韩国时间","480":"中国时间","-300":"美东时间","-360":"美中时间","-480":"美西时间"};
+const tzName=o=>TZ[String(o)]||`UTC${o>=0?"+":""}${o/60}`;
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+/* schedule is anchored to one time zone (c.tzo minutes east of UTC) so both people share the same days */
+function dayAt(c,i){const [Y,M,D]=c.start.split("-").map(Number),[h,m]=c.time.split(":").map(Number);return new Date(Date.UTC(Y,M-1,D+i,h,m)-c.tzo*60000)}
+function anchorDate(c,i){const [Y,M,D]=c.start.split("-").map(Number);return new Date(Date.UTC(Y,M-1,D+i))}
+const dayKey=(c,i)=>{const d=anchorDate(c,i);return `${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())}`};
+const md=(c,i)=>{const d=anchorDate(c,i);return `${d.getUTCMonth()+1}月${d.getUTCDate()}日`};
+const mdS=(c,i)=>{const d=anchorDate(c,i);return `${d.getUTCMonth()+1}/${d.getUTCDate()}`};
+const localStr=ms=>{const d=new Date(ms);return `${d.getMonth()+1}月${d.getDate()}日 ${pad(d.getHours())}:${pad(d.getMinutes())}`};
+const sameZone=c=>-new Date().getTimezoneOffset()===c.tzo;
+const whenStr=(c,i)=>`${tzName(c.tzo)} ${md(c,i)} ${c.time}`+(sameZone(c)?"":`（你那里是 ${localStr(+dayAt(c,i))}）`);
+/* which day is it right now: -1 before day 1, count after the last day */
+function curIdx(c){const now=Date.now();if(now<+dayAt(c,0))return -1;for(let i=0;i<c.count;i++)if(now<+dayAt(c,i+1))return i;return c.count}
+function left(ms){let s=Math.max(0,Math.floor((ms-Date.now())/1000));const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d?`还有 ${d} 天 ${h} 小时`:h?`还有 ${h} 小时 ${m} 分`:`还有 ${m||1} 分钟`}
+const CITIES={seoul:["首尔",37.5665,126.978,"Asia/Seoul"],la:["洛杉矶",34.0522,-118.2437,"America/Los_Angeles"],sf:["旧金山",37.7749,-122.4194,"America/Los_Angeles"],sea:["西雅图",47.6062,-122.3321,"America/Los_Angeles"],nyc:["纽约",40.7128,-74.006,"America/New_York"],bos:["波士顿",42.3601,-71.0589,"America/New_York"],chi:["芝加哥",41.8781,-87.6298,"America/Chicago"],bj:["北京",39.9042,116.4074,"Asia/Shanghai"],sh:["上海",31.2304,121.4737,"Asia/Shanghai"],tyo:["东京",35.6762,139.6503,"Asia/Tokyo"]};
+let places=["seoul","la"],wxData={};
+const WXT=c=>c===0?"晴":c<=2?"多云":c===3?"阴":c<=48?"有雾":c<=57?"毛毛雨":c<=67?"下雨":c<=77?"下雪":c<=82?"阵雨":c<=86?"阵雪":"雷雨";
+function wxIcon(w){const cl=(x,y,s)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M10 32h25a8 8 0 0 0 0-16 11 11 0 0 0-21-2A8 8 0 0 0 10 32z" fill="#fff" stroke="${BLUE}" stroke-width="2.2" stroke-linejoin="round"/>`;
+  const sun=(x,y,r)=>{let d="";for(let k=0;k<8;k++){const a=k*Math.PI/4;d+=`M${(x+Math.cos(a)*(r+3)).toFixed(1)} ${(y+Math.sin(a)*(r+3)).toFixed(1)}L${(x+Math.cos(a)*(r+7)).toFixed(1)} ${(y+Math.sin(a)*(r+7)).toFixed(1)}`}return `<path d="${d}" stroke="${YEL}" stroke-width="2.6" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="${r}" fill="${YEL}" stroke="${BLUE}" stroke-width="2"/>`};
+  const moon=(x,y)=>`<path d="M${x+6} ${y-11}a12 12 0 1 0 6 18 10 10 0 0 1-6-18z" fill="${CREAM}" stroke="${BLUE}" stroke-width="2.2" stroke-linejoin="round"/>`;
+  let g="";if(!w)g=cl(2,4,1);else{const c=w.code,body=w.day?sun:moon;
+    if(c===0)g=w.day?sun(24,24,9):moon(22,24);
+    else if(c<=2)g=(w.day?sun(17,16,7):moon(15,17))+cl(6,8,.85);
+    else if(c===3)g=cl(1,2,1);
+    else if(c<=48)g=cl(2,0,.95)+`<path d="M8 38h30M13 43h24" stroke="${SKY}" stroke-width="2.6" stroke-linecap="round"/>`;
+    else if(c<=67||(c>=80&&c<=82))g=cl(2,-2,.95)+`<path d="M16 36l-2 6M25 36l-2 6M34 36l-2 6" stroke="${SKY}" stroke-width="2.6" stroke-linecap="round"/>`;
+    else if(c<=86)g=cl(2,-2,.95)+`<path d="M15 39h4M17 37v4M25 41h4M27 39v4M33 37h4M35 35v4" stroke="${SKY}" stroke-width="2" stroke-linecap="round"/>`;
+    else g=cl(2,-2,.95)+`<path d="M25 33l-5 7h5l-3 6 8-9h-5l3-4z" fill="${YEL}" stroke="${BLUE}" stroke-width="1.4" stroke-linejoin="round"/>`}
+  return `<svg viewBox="0 0 48 48" aria-hidden="true">${g}</svg>`}
+const clock=tz=>{try{return new Intl.DateTimeFormat("zh-CN",{timeZone:tz,weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date())}catch(e){return ""}};
+async function loadWx(){await Promise.all([...new Set(places)].map(async k=>{const c=CITIES[k];if(!c)return;
+  try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c[1]}&longitude=${c[2]}&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=auto`);
+    if(!r.ok)return;const j=await r.json(),cu=j.current||{},dl=j.daily||{};
+    if(typeof cu.temperature_2m==="number")wxData[k]={t:Math.round(cu.temperature_2m),code:Number(cu.weather_code)||0,day:cu.is_day!==0,hi:Math.round((dl.temperature_2m_max||[])[0]),lo:Math.round((dl.temperature_2m_min||[])[0])}}catch(e){}}));renderWx()}
+function renderWx(){const me=people.indexOf(myId),order=me===0?[1,0]:[0,1];
+  $("wx").innerHTML=order.map(pi=>{const k=places[pi],c=CITIES[k];if(!c)return "";const w=wxData[k],them=me>=0&&pi!==me;
+    const lab=me<0?`${people[pi]} · ${c[0]}`:them?`${people[pi]} 那边 · ${c[0]}`:`我这边 · ${c[0]}`;
+    const range=w&&Number.isFinite(w.lo)&&Number.isFinite(w.hi)?` · ${w.lo}°~${w.hi}°`:"";
+    return `<div class="${them?"them":""}">${wxIcon(w)}<div style="min-width:0"><div class="lb">${esc(lab)}</div><div><b>${w?w.t+"°":"–"}</b> <span class="ds">${w?WXT(w.code):"天气载入中"}</span></div><div class="lb">${esc(clock(c[3]))}${range}</div></div></div>`}).join("")
+    +(me<0?`<div class="wxwho"><button class="lk" id="wxWho" style="min-height:30px;padding:2px">我是谁？选一下，TA 那边的天气就会放在左边</button></div>`:"")}
+$("wx").addEventListener("click",e=>{if(e.target.id!=="wxWho")return;dayOpen=-1;modal("你是谁？","选一次就记住了",`<div class="row" style="justify-content:center">${people.map(p=>`<button class="btn" data-me="${esc(p)}">${esc(p)}</button>`).join("")}</div>`,"先不选")});
+const urlCache={};
+async function fillPhotos(root){for(const im of root.querySelectorAll("img[data-photo]")){const p=im.dataset.photo;if(!p)continue;
+  try{if(!urlCache[p]){const {data,error}=await sbc.storage.from("gifts").createSignedUrl(p,3600);if(error)throw error;urlCache[p]=data.signedUrl}im.src=urlCache[p]}catch(e){im.alt="照片没载入，刷新一下试试"}}}
+
+function norm(d){d=d||{};
+  const n=Math.min(MAXN,Math.max(1,parseInt(d.count)||17));
+  const start=/^\d{4}-\d{2}-\d{2}$/.test(d.start||"")?d.start:`${yr}-12-06`;
+  const time=/^\d{2}:\d{2}$/.test(d.time||"")?d.time:"17:00";
+  const tzo=Number.isFinite(Number(d.tzo))&&d.tzo!==""&&d.tzo!=null?Math.max(-720,Math.min(840,Number(d.tzo))):540;
+  let src=Array.isArray(d.gifts)?d.gifts.filter(g=>g&&typeof g==="object"):[];
+  if(!d.start)src=[...src].sort((a,b)=>(Number(a.at)||0)-(Number(b.at)||0));
+  const gifts=[];for(let i=0;i<n;i++){const g=src[i]||{};gifts.push({id:String(g.id||"day"+(i+1)),asset:String(g.photo||g.asset||""),caption:String(g.caption||"").slice(0,300)})}
+  return{title:String(d.title||"圣诞礼盒树").slice(0,30),sub:String(d.sub||"").slice(0,80),start,time,tzo,count:n,gifts}}
+
+/* gift state: opened in order, one unlocks per day */
+function states(){const now=Date.now();let prev=true;return cfg.gifts.map((g,i)=>{const at=+dayAt(cfg,i),o=!!opened[g.id],u=now>=at;
+  const s=o?"open":!u?"lock":prev?"ready":"wait";prev=prev&&o;return{g,i,at,s}})}
+const firstUnopened=()=>cfg.gifts.findIndex(g=>!opened[g.id]);
+
+function dayNotes(k){const out=[];for(const uid in notes){const e=notes[uid][k];if(e&&e.t)out.push({uid,t:e.t,at:e.at||0})}return out.sort((a,b)=>a.at-b.at)}
+
+/* the pile beside the trunk, in stage units (760 x 760); listed top first, so gift 1 sits on top */
+const BW=88,L0=662.6,L1=621.6,L2=580.6;
+const PILE=[[88,L2,2],[584,L2,2],[172,L2,2],[500,L2,2],[46,L1,1],[626,L1,1],[130,L1,1],[542,L1,1],[214,L1,1],[458,L1,1],[344,676,0,72],[4,L0,0],[668,L0,0],[88,L0,0],[584,L0,0],[172,L0,0],[500,L0,0],[256,L0,0],[416,L0,0]];
+let hintMsg="";
+function render(){
+  if(!cfg)return;
+  $("title").textContent=cfg.title;document.title=cfg.title;
+  const cur=curIdx(cfg);
+  $("tags").innerHTML=cfg.gifts.map((g,i)=>{const k=dayKey(cfg,i),today=i===cur,ns=dayNotes(k);if(!ns.length||i>cur)return "";
+    const [x,y]=SLOTS[SPREAD[i]],hearts="♥".repeat(Math.min(ns.length,3)),cls=today?"today":"",fut=false;
+    return `<button class="tag ${cls}" data-i="${i}" style="left:${(x/6).toFixed(2)}%;top:${(y/6.8).toFixed(2)}%;--r:${i%2?4:-4}deg" aria-label="${md(cfg,i)}的卡片${today?"（今天）":""}，${ns.length?`写了 ${ns.length} 句`:fut?"还没到":"还没人写"}"><span><i>${mdS(cfg,i)}<s>${hearts}</s></i></span></button>`}).join("");
+  const wb=$("writeBtn"),mineToday=cur>=0&&cur<cfg.count&&(notes[myId]||{})[dayKey(cfg,cur)];
+  wb.hidden=!(cur<cfg.count&&(canWrite||demo));$("writeTxt").textContent=mineToday?"看看今天的卡片":"写张卡片挂上树";
+  const st=states(),spots=PILE.slice(PILE.length-cfg.count);
+  $("pile").innerHTML=st.map(({i,s})=>({i,s,p:spots[i]})).sort((a,b)=>a.p[2]-b.p[2]).map(({i,s,p})=>{const c=BOX[i%BOX.length],w=p[3]||BW;
+    const lab={open:"已拆开",ready:"可以拆了",wait:"要先拆前面的",lock:"还没到时间"}[s];
+    return `<button class="gift ${s}" data-i="${i}" style="left:${(p[0]/7.6).toFixed(3)}%;top:${(p[1]/7.6).toFixed(3)}%;width:${(w/7.6).toFixed(3)}%" aria-label="第 ${i+1} 份礼物，${md(cfg,i)}，${lab}">${giftSVG(c,.8)}<span class="no">${i+1}</span></button>`}).join("");
+  const ready=st.find(x=>x.s==="ready");
+  const auto=cur<0?`${tzName(cfg.tzo)} ${md(cfg,0)}开始：每天拆一份礼物，想说的话可以写成卡片挂在树上。`:cur<cfg.count?`今天是第 ${cur+1} 天${ready?"，有礼物可以拆了":""}。`:ready?"还有礼物没拆。":"圣诞快乐！";
+  $("sub").textContent=cfg.sub||auto;
+  $("hint").textContent=hintMsg||(ready?`第 ${ready.i+1} 份礼物可以拆啦，在树下找找它。`:cur<cfg.count?"树下的礼物从上往下拆，编号就是顺序。":"礼物都拆完啦。");
+  tick();
+}
+function hint(msg){hintMsg=msg;$("hint").textContent=msg;clearTimeout(hint.t);hint.t=setTimeout(()=>{hintMsg="";render()},6000)}
+
+let lastKey=null;
+function tick(){
+  if(!cfg)return;
+  const now=Date.now(),next=cfg.gifts.map((g,i)=>({i,at:+dayAt(cfg,i)})).find(x=>x.at>now);
+  $("cdwrap").hidden=!next;
+  if(next){let s=Math.floor((next.at-now)/1000);$("cdlab").textContent=`第 ${next.i+1} 份礼物解锁还有`;
+    $("cdD").textContent=Math.floor(s/86400);s%=86400;$("cdH").textContent=pad(Math.floor(s/3600));s%=3600;$("cdM").textContent=pad(Math.floor(s/60));$("cdS").textContent=pad(s%60)}
+  const key=(next?next.i:-1)+"|"+curIdx(cfg);
+  if(lastKey!==null&&key!==lastKey){render();if(booted)loadTree().catch(()=>{})}lastKey=key;
+}
+
+let lastFocus=null,dayOpen=-1;
+function modal(h,meta,body,ok="收下啦"){lastFocus=document.activeElement;$("mh").textContent=h;$("mmeta").textContent=meta;$("mbody").innerHTML=body;$("mok").textContent=ok;$("mok").className=ok==="收下啦"?"btn pri":"btn";$("ov").classList.add("show");$("mok").focus()}
+function hide(){dayOpen=-1;$("ov").classList.remove("show");lastFocus&&lastFocus.focus()}
+function showGift(i,preview){const g=cfg.gifts[i];
+  const pic=g.asset?`<div class="pic"><img alt="第 ${i+1} 份礼物的照片" data-photo="${esc(g.asset)}"></div>`:(g.caption?"":`<div class="pic ph">${canEdit?"这一份还空着，点“布置这棵树”放一张照片、写几句话。":"这一份礼物还在路上。"}</div>`);
+  modal(`第 ${i+1} 份礼物`,preview?`预览 · ${whenStr(cfg,i)} 才会解锁`:`${md(cfg,i)}的礼物`,`<div class="photo">${pic}${g.caption?`<div class="cap">${esc(g.caption)}</div>`:""}</div>`);fillPhotos($("mbody"));
+}
+
+/* day cards */
+const nameCache={};
+async function names(){}
+let people=["我","你"];
+const who=uid=>uid+(uid===myId?"（我）":"");
+function dayBody(i){const k=dayKey(cfg,i),today=i===curIdx(cfg),ns=dayNotes(k);
+  let h=`<div class="msgs">`+(ns.length?ns.map(n=>`<div class="msg"><div class="who">${esc(who(n.uid))}</div><div class="txt">${esc(n.t)}</div></div>`).join(""):`<div class="msg blank"><div class="txt">${today?"今天还没有人写，写好就会挂到树上。":"这一天没有卡片。"}</div></div>`)+`</div>`;
+  if(today){const mine=(notes[myId]||{})[k];
+    if(canWrite&&!myId)h+=`<div class="write"><label>先选一下你是谁（只问一次）</label><div class="row" style="justify-content:flex-start">${people.map(p=>`<button class="btn" data-me="${esc(p)}">${esc(p)}</button>`).join("")}</div></div>`;
+    else if(canWrite)h+=`<p class="meta">你是 ${esc(myId)} · <button class="sm" data-me="" style="min-height:32px">换一个</button></p><div class="write"><label for="wtxt">${mine?"改一改我今天写的":"我今天想说"}</label><textarea id="wtxt" maxlength="200" placeholder="写给 TA 的一句话">${esc(mine?mine.t:"")}</textarea><div class="row"><span class="status" id="wstat"></span><button class="btn pri" id="wsave">挂到树上</button></div></div>`;
+    else h+=`<p class="meta">卡片功能还没接上数据库。</p>`}
+  else if(!ns.some(n=>n.uid===myId))h+=`<p class="meta">卡片只能在当天写。</p>`;
+  return h}
+async function showDay(i){
+  if(i>curIdx(cfg)){hint(`${md(cfg,i)}的卡片到那天才能写，${whenStr(cfg,i)}开始。`);return}
+  await names([...new Set([myId,...Object.keys(notes)].filter(Boolean))]);
+  dayOpen=i;modal(`${md(cfg,i)}的卡片`,i===curIdx(cfg)?"今天 · 想写就写一句":`第 ${i+1} 天`,dayBody(i),"合上卡片");
+  const w=$("wtxt");if(w){w.focus();w.setSelectionRange(w.value.length,w.value.length)}}
+async function loadNotes(){const {data,error}=await sbc.from("notes").select("day,who,t,at").order("at");if(error)return;const out={};
+  (data||[]).forEach(r=>{if(!r||typeof r.t!=="string"||typeof r.who!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(r.day||""))return;(out[r.who]=out[r.who]||{})[r.day]={t:r.t.slice(0,200),at:Date.parse(r.at)||0}});
+  notes=out;render();if(dayOpen>=0&&!$("wtxt"))$("mbody").innerHTML=dayBody(dayOpen)}
+async function saveNote(){const t=$("wtxt").value.trim().slice(0,200),k=dayKey(cfg,dayOpen);
+  if(!canWrite||!myId)return;
+  $("wsave").disabled=true;$("wstat").textContent="正在挂上去…";
+  try{const r=t?await sbc.from("notes").upsert({day:k,who:myId,t}):await sbc.from("notes").delete().eq("day",k).eq("who",myId);if(r.error)throw r.error;
+    const days={...(notes[myId]||{})};if(t)days[k]={t,at:(days[k]&&days[k].at)||Date.now()};else delete days[k];notes[myId]=days;
+    render();$("mbody").innerHTML=dayBody(dayOpen);$("wstat")&&($("wstat").textContent="挂好啦。")}
+  catch(err){$("wstat").textContent="没挂上，网络不好或数据库没设好，再试一次。";$("wsave").disabled=false}}
+$("mbody").addEventListener("click",e=>{if(e.target.id==="wsave")saveNote();const m=e.target.dataset&&e.target.dataset.me;
+  if(m!==undefined){myId=people.includes(m)?m:"";store.set("xt-who",myId);renderWx();if(dayOpen<0){hide();return}$("mbody").innerHTML=dayBody(dayOpen);render();const w=$("wtxt");w&&w.focus()}});
+
+$("writeBtn").onclick=()=>{const c=curIdx(cfg);if(c<0)return hint(`第一天还没开始，${whenStr(cfg,0)}起就能写卡片啦。`);showDay(c)};
+$("tags").addEventListener("click",e=>{const b=e.target.closest(".tag");if(b)showDay(+b.dataset.i)});
+$("pile").addEventListener("click",e=>{const b=e.target.closest(".gift");if(!b)return;const i=+b.dataset.i,s=states()[i];
+  const shake=msg=>{b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");hint(msg)};
+  if(s.s==="lock"){if(canEdit)return showGift(i,true);return shake(`第 ${i+1} 份要到 ${whenStr(cfg,i)} 才能拆，${left(s.at)}，不许偷看。`)}
+  if(s.s==="wait")return shake(`要按顺序拆哦，先拆第 ${firstUnopened()+1} 份。`);
+  if(s.s==="ready"){opened[s.g.id]=1;store.set("xt2-opened",opened);b.classList.add("open");b.classList.remove("ready");setTimeout(()=>{render();showGift(i)},550)}else showGift(i)});
+$("close").onclick=hide;$("mok").onclick=hide;
+$("ov").addEventListener("click",e=>{if(e.target===$("ov"))hide()});
+
+/* editor */
+function resize(){const n=draft.count;while(draft.gifts.length<n)draft.gifts.push({id:"day"+Date.now().toString(36)+draft.gifts.length,asset:"",caption:""})}
+function edRender(){resize();
+  $("eGifts").innerHTML=draft.gifts.slice(0,draft.count).map((g,i)=>`<div class="gi"><div class="th" id="th${i}">${g.asset?`<img alt="" data-photo="${esc(g.asset)}">`:"还没有照片"}</div><div><h4>第 ${i+1} 份 · ${md(draft,i)}</h4><label for="gc${i}">想对 TA 说的话</label><textarea id="gc${i}" data-i="${i}" maxlength="300" placeholder="会写在照片下面">${esc(g.caption)}</textarea></div><div class="acts">${assets?`<label class="sm file">${g.asset?"换一张照片":"上传照片"}<input type="file" accept="image/*" data-up="${i}"></label>`:`<span class="meta">这里不能上传照片</span>`}${g.asset?`<button class="sm" data-rm="${i}">拿掉照片</button>`:""}</div></div>`).join("");
+  fillPhotos($("eGifts"));
+  const last=draft.count-1;$("eWhen").textContent=`第 1 份：${whenStr(draft,0)}；最后一份（第 ${draft.count} 份）：${whenStr(draft,last)}。`;
+}
+function openEditor(){draft=JSON.parse(JSON.stringify(cfg));draft.people=[...people];draft.places=[...places];$("eP0").value=people[0];$("eP1").value=people[1];for(const n of [0,1]){$("eC"+n).innerHTML=Object.entries(CITIES).map(([k,c])=>`<option value="${k}">${c[0]}</option>`).join("");$("eC"+n).value=places[n]}$("eTitle").value=draft.title;$("eSub").value=draft.sub;$("eStart").value=draft.start;$("eTime").value=draft.time;$("eTz").value=String(draft.tzo);$("eCount").value=draft.count;$("estat").textContent="";edRender();$("eov").classList.add("show");$("eTitle").focus()}
+function closeEditor(){$("eov").classList.remove("show");$("editBtn").focus()}
+$("editBtn").onclick=openEditor;$("eclose").onclick=closeEditor;$("ecancel").onclick=closeEditor;
+$("eov").addEventListener("input",e=>{const t=e.target;
+  if(t.id==="eP0"||t.id==="eP1")draft.people[+t.id.slice(2)]=t.value.trim().slice(0,12);else if(t.id==="eTitle")draft.title=t.value;else if(t.id==="eSub")draft.sub=t.value;
+  else if(t.dataset.i!==undefined)draft.gifts[+t.dataset.i].caption=t.value});
+$("eov").addEventListener("change",async e=>{const t=e.target;
+  if(t.id==="eStart"){if(/^\d{4}-\d{2}-\d{2}$/.test(t.value)){draft.start=t.value;edRender()}return}
+  if(t.id==="eTime"){if(/^\d{2}:\d{2}$/.test(t.value)){draft.time=t.value;edRender()}return}
+  if(t.id==="eC0"||t.id==="eC1"){draft.places[+t.id.slice(2)]=t.value;return}
+  if(t.id==="eTz"){draft.tzo=Number(t.value);edRender();return}
+  if(t.id==="eCount"){const n=Math.min(MAXN,Math.max(1,parseInt(t.value)||draft.count));draft.count=n;t.value=n;edRender();return}
+  if(t.dataset.up===undefined||!t.files[0])return;const i=+t.dataset.up,fl=t.files[0];
+  if(fl.size>20*1024*1024){$("estat").textContent="照片太大了，请选 20MB 以内的。";return}
+  $("estat").textContent="正在上传照片…";
+  try{const b=await shrink(fl),ext=b.type==="image/jpeg"?"jpg":(fl.name.split(".").pop()||"img").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,5)||"img";
+    const path=`day${i+1}-${Date.now().toString(36)}.${ext}`;const {error}=await sbc.storage.from("gifts").upload(path,b,{contentType:b.type||"application/octet-stream",upsert:false});if(error)throw error;
+    draft.gifts[i].asset=path;edRender();$("estat").textContent="照片已上传，记得点保存。"}
+  catch(err){$("estat").textContent="上传没成功："+(err&&err.message||"请再试一次")}});
+$("eov").addEventListener("click",e=>{const t=e.target;
+  if(t.dataset.rm!==undefined){draft.gifts[+t.dataset.rm].asset="";edRender()}
+  if(t===$("eov"))closeEditor()});
+async function shrink(f){try{const bm=await createImageBitmap(f),k=Math.min(1,1800/Math.max(bm.width,bm.height));
+  if(k===1&&f.size<1.5e6)return f;const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);
+  return await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(),"image/jpeg",.86))}catch(e){return f}}
+async function saveAll(c,ppl){const data={title:c.title,sub:c.sub,start:c.start,time:c.time,tzo:c.tzo,count:c.count,people:ppl,places:draft.places};
+  let r=await sbc.from("settings").upsert({id:1,data});if(r.error)throw r.error;
+  r=await sbc.from("gifts").upsert(c.gifts.map((g,i)=>({day:i+1,photo:g.asset,caption:g.caption,unlock_at:dayAt(c,i).toISOString()})));if(r.error)throw r.error;
+  r=await sbc.from("gifts").delete().gt("day",c.count);if(r.error)throw r.error}
+$("esave").onclick=async()=>{
+  const clean=norm({...draft,gifts:draft.gifts.slice(0,draft.count)});
+  if(!sbc||!canEdit){$("estat").textContent="要用布置账号登录才能保存。";return}
+  const ppl=(draft.people||[]).map(x=>String(x||"").trim()).filter(Boolean);if(ppl.length<2||ppl[0]===ppl[1]){$("estat").textContent="两个名字都要填，而且不能一样。";return}
+  $("esave").disabled=true;$("estat").textContent="正在保存…";
+  try{await saveAll(clean,ppl);people=ppl;places=[...draft.places];cfg=clean;render();loadWx();closeEditor()}
+  catch(err){$("estat").textContent=err&&err.code==="quota_exceeded"?"存储空间满了，删掉一些照片再试。":"保存没成功，请再试一次。"}
+  finally{$("esave").disabled=false}};
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if($("ov").classList.contains("show"))hide();else if($("eov").classList.contains("show"))closeEditor()});
+
+/* data */
+function cleanNotes(snap){const out={};snap.docs.forEach(doc=>{const d=doc.data()||{},days=d.days&&typeof d.days==="object"?d.days:{},m={};
+  for(const k in days){const e=days[k];if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&e&&typeof e.t==="string")m[k]={t:e.t.slice(0,200),at:Number(e.at)||0}}out[doc.id]=m});return out}
+function useDemo(msg){demo=true;canWrite=true;myId="me";
+  cfg=norm({title:"给你的圣诞树",start:`${yr}-12-06`,time:"14:00",tzo:540,count:17,gifts:[]});notes={};
+  $("note").textContent=msg;$("note").hidden=false;render()}
+const C=window.TREE||{};let sbc=null,booted=false;
+async function loadTree(){const [st,gs]=await Promise.all([sbc.from("settings").select("data").eq("id",1).maybeSingle(),sbc.from("gifts").select("day,photo,caption")]);
+  if(st.error)throw st.error;const d=(st.data&&st.data.data)||{},rows=gs.data||[];
+  const ps=(Array.isArray(d.people)?d.people:[]).map(x=>String(x).trim().slice(0,12)).filter(Boolean);if(ps.length>=2)people=ps.slice(0,2);
+  const n=Math.min(MAXN,Math.max(1,parseInt(d.count)||17)),gifts=[];for(let i=0;i<n;i++){const r=rows.find(x=>x.day===i+1);gifts.push({photo:r?r.photo:"",caption:r?r.caption:""})}
+  const pl=Array.isArray(d.places)?d.places.filter(k=>CITIES[k]):[];if(pl.length>=2)places=pl.slice(0,2);
+  cfg=norm({...d,count:n,gifts});const saved=store.get("xt-who","");myId=people.includes(saved)?saved:"";render();renderWx()}
+async function boot(session){if(booted)return;booted=true;
+  canEdit=!!session&&String(session.user.email||"").toLowerCase()!==String(C.viewer||"").toLowerCase();canWrite=true;assets=canEdit;
+  $("lov").classList.remove("show");$("editBtn").hidden=!canEdit;$("outBtn").hidden=false;
+  try{await loadTree()}catch(e){$("sub").textContent="树没载入，刷新一下试试。";return}
+  loadNotes();setInterval(loadNotes,15000);loadWx();setInterval(loadWx,30*60000);setInterval(renderWx,30000);setInterval(()=>loadTree().catch(()=>{}),120000)}
+let adminMode=false;
+$("lswap").onclick=()=>{adminMode=!adminMode;$("lviewer").hidden=adminMode;$("ladmin").hidden=!adminMode;$("lcode").required=!adminMode;
+  $("lswap").textContent=adminMode?"我是来看树的":"我是布置这棵树的人";$("lmeta").textContent=adminMode?"用你在 Supabase 建的布置账号登录。":"输入只有我们知道的口令，就能进来看树。";$("lstat").textContent=""};
+$("lform").addEventListener("submit",async e=>{e.preventDefault();if(!sbc)return;$("lgo").disabled=true;$("lstat").textContent="正在开门…";
+  const r=adminMode?await sbc.auth.signInWithPassword({email:$("lemail").value.trim(),password:$("lpw").value}):await sbc.auth.signInWithPassword({email:C.viewer,password:$("lcode").value});
+  $("lgo").disabled=false;if(r.error){$("lstat").textContent=adminMode?"邮箱或密码不对。":"口令不对，再想想？";return}
+  $("lcode").value="";$("lpw").value="";boot(r.data.session)});
+$("outBtn").onclick=async()=>{await sbc.auth.signOut();location.reload()};
+async function start(){
+  cfg=norm({});render();
+  if(!window.supabase||!C.url||!C.key){$("lstat").textContent="网站还没接上数据库（config.js 没填好）。";$("lgo").disabled=true;return}
+  sbc=window.supabase.createClient(C.url,C.key);
+  const {data}=await sbc.auth.getSession();if(data&&data.session)boot(data.session);else $("lcode").focus();
+}
+start();setInterval(tick,1000);
+}
+</script>
+</body>
+</html>
