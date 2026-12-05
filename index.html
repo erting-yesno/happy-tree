@@ -88,6 +88,9 @@ h1 i.s::before{content:"";position:absolute;left:2%;right:2%;top:-.04em;height:.
 .btn:disabled{opacity:.6;cursor:default}
 .btn:focus-visible,.x:focus-visible{outline:3px dashed var(--blue);outline-offset:3px}
 .btn.pri{background:var(--red);border-color:var(--red);color:var(--cream)}
+.dbg{margin-top:10px;padding:10px 12px;border:2px dashed var(--sky);border-radius:10px}
+.dbg .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.dbgbar{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:9;border:2px solid var(--blue);background:var(--yel);color:var(--blue);border-radius:99px;padding:4px 14px;font:400 14px "ZCOOL KuaiLe","PingFang SC",sans-serif;cursor:pointer;white-space:nowrap;max-width:calc(100vw - 16px);overflow:hidden;text-overflow:ellipsis}
 .ov{position:fixed;inset:0;background:rgba(59,43,58,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
 .ov.show{display:flex}
 .card{position:relative;width:min(480px,100%);max-height:calc(100% - 8px);overflow:auto;background:var(--cream);color:var(--ink);border:2.5px solid var(--red);border-radius:16px;padding:24px 22px 20px;box-shadow:6px 6px 0 var(--pink)}
@@ -129,16 +132,34 @@ h1 i.s::before{content:"";position:absolute;left:2%;right:2%;top:-.04em;height:.
 .login input:focus{outline:none;border-color:var(--red)}
 .lk{border:0;background:none;color:var(--blue);text-decoration:underline;cursor:pointer;font-size:14px;padding:10px 4px;min-height:44px}
 #lov{background:rgba(249,233,223,.72);backdrop-filter:blur(3px)}
-.wx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%;max-width:520px;border:2px solid var(--blue);border-radius:12px;background:var(--cream);overflow:hidden;transform:rotate(.6deg)}
-.wx>div{display:flex;align-items:center;gap:8px;padding:7px 10px;min-width:0}
-.wx>div+div{border-left:2px dashed var(--sky)}
-.wx .them{background:var(--pinkl)}
-.wx svg{width:clamp(34px,5vh,44px);height:clamp(34px,5vh,44px);flex:none}
-.wx b{font:400 clamp(24px,3.4vh,30px)/1 "Patrick Hand",sans-serif;color:var(--red)}
-.wx .lb{font-size:12px;line-height:1.35;color:var(--blue);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wx .them .lb:first-child{color:var(--red)}
-.wx .ds{font-size:13px;color:var(--ink)}
-.wxwho{grid-column:1/-1;border-top:2px dashed var(--sky);padding:2px 10px!important;justify-content:center}
+.wxbg{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);pointer-events:none;z-index:0}
+.wxh{position:relative;overflow:hidden}
+.wxh.them{background:linear-gradient(100deg,rgba(251,209,219,.7),rgba(251,209,219,0) 85%)}
+.wxh.mine{background:linear-gradient(260deg,rgba(156,188,240,.26),rgba(156,188,240,0) 85%)}
+.wxh.night.them{background:linear-gradient(100deg,rgba(156,170,230,.38),rgba(156,170,230,0) 85%)}
+.wxh.night.mine{background:linear-gradient(260deg,rgba(130,150,225,.34),rgba(130,150,225,0) 85%)}
+.wxh .glow{position:absolute;top:-22vmin;width:70vmin;height:70vmin;border-radius:50%;background:radial-gradient(circle,rgba(255,226,120,.55),rgba(255,226,120,0) 65%)}
+.wxh.them .glow{left:-22vmin}.wxh.mine .glow{right:-22vmin}
+.wxh.night .glow{background:radial-gradient(circle,rgba(255,250,235,.55),rgba(255,250,235,0) 60%)}
+.wxh .fl{position:absolute;top:-6vh;animation:fall linear infinite}
+.wxh .sn{width:var(--z);height:var(--z);border-radius:50%;background:#fff;border:2px solid #8fb0ea;box-shadow:0 0 6px rgba(255,255,255,.9)}
+.wxh .rn{width:2px;height:var(--z);border-radius:2px;background:linear-gradient(rgba(43,63,179,0),rgba(43,63,179,.45))}
+.wxh .cl{position:absolute;width:var(--z);opacity:.45;animation:drift ease-in-out infinite alternate}
+.wxh .fog{position:absolute;left:-10%;right:-10%;height:5vh;border-radius:99px;background:rgba(255,250,240,.6);animation:drift 14s ease-in-out infinite alternate}
+.wxh .flash{position:absolute;inset:0;background:#fffbe0;opacity:0;animation:flash 9s infinite}
+@keyframes fall{from{transform:translate(0,0)}to{transform:translate(var(--dx),112vh)}}
+@keyframes drift{from{transform:translateX(-4vw)}to{transform:translateX(4vw)}}
+@keyframes flash{0%,93%,97%,100%{opacity:0}94%,96%{opacity:.55}}
+@media(prefers-reduced-motion:reduce){.wxh .fl,.wxh .cl,.wxh .fog,.wxh .flash{animation:none}.wxh .fl{display:none}}
+.wxcap{position:absolute;top:0;z-index:0;width:30%;display:flex;flex-direction:column;gap:.2em;font:400 clamp(9px,2.1cqmin,15px)/1.3 "ZCOOL KuaiLe","PingFang SC",sans-serif;color:var(--blue);pointer-events:none}
+.wxcap.l{left:0;align-items:flex-start;text-align:left}.wxcap.r{right:0;align-items:flex-end;text-align:right}
+.wxcap .who{color:var(--red);white-space:nowrap}
+.wxcap .tp{display:flex;align-items:center;gap:.3em}
+.wxcap.r .tp{flex-direction:row-reverse}
+.wxcap svg{width:clamp(30px,8cqmin,64px);height:clamp(30px,8cqmin,64px);flex:none}
+.wxcap b{font:400 clamp(26px,7.4cqmin,58px)/1 "Patrick Hand",sans-serif;color:var(--red);text-shadow:2px 2px 0 var(--cream)}
+.wxcap .lo{color:var(--mute);font-size:.92em;white-space:nowrap}
+.wxcap .lk{pointer-events:auto;font-size:1em;min-height:0;padding:2px 0;color:var(--blue)}
 .status{font-size:14px;color:var(--mute);margin-right:auto;align-self:center}
 .sticky{position:sticky;bottom:-20px;background:var(--cream);padding:10px 0 4px;margin-top:8px}
 @media(min-width:800px) and (min-aspect-ratio:5/4){.scene{grid-template:"top stage" minmax(0,1fr) "foot stage" minmax(0,1fr)/minmax(300px,34%) minmax(0,1fr)}.top{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;justify-content:flex-end;padding:24px 0 0 max(4vw,24px)}h1{font-size:clamp(30px,min(3vw,8vh),72px)}.sub{font-size:16px}.foot{text-align:left;padding:10px 0 clamp(16px,4vh,40px) max(4vw,24px)}.hint{text-align:left;margin:0 0 10px}.wb{justify-content:flex-start}.note{margin:10px 0 0}.sw{padding:12px 0}}
@@ -146,12 +167,14 @@ h1 i.s::before{content:"";position:absolute;left:2%;right:2%;top:-.04em;height:.
 </style>
 </head>
 <body>
+<button class="dbgbar" id="dbgBar" hidden></button>
 <div class="scene" id="scene">
   <svg class="paper" viewBox="0 0 1200 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .35  0 0 0 0 .3  0 0 0 .5 0"/></filter></defs>
     <g id="sparkles"></g>
     <rect width="1200" height="1000" filter="url(#grain)" opacity=".22"/>
   </svg>
+  <div class="wxbg" id="wxbg" aria-hidden="true"></div>
   <header class="top">
     <div class="tt">
       <h1 aria-label="Merry Christmas"><span class="m" aria-hidden="true"><i class="s">M</i><i>e</i><i>r</i><i class="s">r</i><i>y</i></span><span class="c" aria-hidden="true"><i class="s">C</i><i>h</i><i>r</i><i class="s">i</i><i>s</i><i>t</i><i class="s">m</i><i>a</i><i class="s">s</i></span></h1>
@@ -162,10 +185,10 @@ h1 i.s::before{content:"";position:absolute;left:2%;right:2%;top:-.04em;height:.
       <div class="cdlab" id="cdlab">下一份礼物还有</div>
       <div class="cd"><b id="cdD">0</b>天<b id="cdH">00</b>时<b id="cdM">00</b>分<b id="cdS">00</b>秒</div>
     </div>
-    <div class="wx" id="wx" aria-live="off"></div>
   </header>
   <div class="sw"><div class="stage" id="stage">
   <div class="ground"></div>
+  <div class="wxcap l" id="wxL"></div><div class="wxcap r" id="wxR"></div>
   <div class="tree" id="tree">
     <svg viewBox="0 0 600 680" aria-hidden="true">
       <defs><radialGradient id="halo"><stop offset="0" stop-color="#fff3a8"/><stop offset="1" stop-color="#ffe066" stop-opacity="0"/></radialGradient></defs>
@@ -228,6 +251,8 @@ h1 i.s::before{content:"";position:absolute;left:2%;right:2%;top:-.04em;height:.
       <div><label for="eCount">一共几天（1–19）</label><input type="number" id="eCount" min="1" max="19" inputmode="numeric"></div>
     </div>
     <p class="meta" id="eWhen"></p>
+    <div class="dbg"><label for="eNow">调试：假装现在是（按你这台电脑的时间，只在你这里生效，对方看不到）</label>
+      <div class="row"><input type="datetime-local" id="eNow" step="60"><button class="btn" type="button" id="eNowGo">用这个时间看看</button><button class="lk" type="button" id="eNowOff">回到真实时间</button></div></div>
     <h3>每天的礼物</h3>
     <div id="eGifts"></div>
     <div class="row sticky"><span class="status" id="estat"></span><button class="btn" id="ecancel">取消</button><button class="btn pri" id="esave">保存</button></div>
@@ -252,6 +277,7 @@ const MAXN=SLOTS.length;
 const SPREAD=[4,11,1,15,7,13,2,9,17,5,10,0,14,8,18,3,12,6,16];
 const yr=new Date().getFullYear();
 let cfg=null,db=null,assets=null,user=null,canEdit=false,canWrite=false,myId="",opened=store.get("xt2-opened",{}),draft=null,demo=false,notes={};
+let skew=0;const now=()=>Date.now()+skew;
 let sd=29;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
 const f=n=>n.toFixed(1);
 const j=(n,a=2.5)=>f(n+(rnd()*2-1)*a);
@@ -339,8 +365,8 @@ const localStr=ms=>{const d=new Date(ms);return `${d.getMonth()+1}月${d.getDate
 const sameZone=c=>-new Date().getTimezoneOffset()===c.tzo;
 const whenStr=(c,i)=>`${tzName(c.tzo)} ${md(c,i)} ${c.time}`+(sameZone(c)?"":`（你那里是 ${localStr(+dayAt(c,i))}）`);
 /* which day is it right now: -1 before day 1, count after the last day */
-function curIdx(c){const now=Date.now();if(now<+dayAt(c,0))return -1;for(let i=0;i<c.count;i++)if(now<+dayAt(c,i+1))return i;return c.count}
-function left(ms){let s=Math.max(0,Math.floor((ms-Date.now())/1000));const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d?`还有 ${d} 天 ${h} 小时`:h?`还有 ${h} 小时 ${m} 分`:`还有 ${m||1} 分钟`}
+function curIdx(c){const t=now();if(t<+dayAt(c,0))return -1;for(let i=0;i<c.count;i++)if(t<+dayAt(c,i+1))return i;return c.count}
+function left(ms){let s=Math.max(0,Math.floor((ms-now())/1000));const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d?`还有 ${d} 天 ${h} 小时`:h?`还有 ${h} 小时 ${m} 分`:`还有 ${m||1} 分钟`}
 const CITIES={seoul:["首尔",37.5665,126.978,"Asia/Seoul"],la:["洛杉矶",34.0522,-118.2437,"America/Los_Angeles"],sf:["旧金山",37.7749,-122.4194,"America/Los_Angeles"],sea:["西雅图",47.6062,-122.3321,"America/Los_Angeles"],nyc:["纽约",40.7128,-74.006,"America/New_York"],bos:["波士顿",42.3601,-71.0589,"America/New_York"],chi:["芝加哥",41.8781,-87.6298,"America/Chicago"],bj:["北京",39.9042,116.4074,"Asia/Shanghai"],sh:["上海",31.2304,121.4737,"Asia/Shanghai"],tyo:["东京",35.6762,139.6503,"Asia/Tokyo"]};
 let places=["seoul","la"],wxData={};
 const WXT=c=>c===0?"晴":c<=2?"多云":c===3?"阴":c<=48?"有雾":c<=57?"毛毛雨":c<=67?"下雨":c<=77?"下雪":c<=82?"阵雨":c<=86?"阵雪":"雷雨";
@@ -356,18 +382,34 @@ function wxIcon(w){const cl=(x,y,s)=>`<path transform="translate(${x} ${y}) scal
     else if(c<=86)g=cl(2,-2,.95)+`<path d="M15 39h4M17 37v4M25 41h4M27 39v4M33 37h4M35 35v4" stroke="${SKY}" stroke-width="2" stroke-linecap="round"/>`;
     else g=cl(2,-2,.95)+`<path d="M25 33l-5 7h5l-3 6 8-9h-5l3-4z" fill="${YEL}" stroke="${BLUE}" stroke-width="1.4" stroke-linejoin="round"/>`}
   return `<svg viewBox="0 0 48 48" aria-hidden="true">${g}</svg>`}
-const clock=tz=>{try{return new Intl.DateTimeFormat("zh-CN",{timeZone:tz,weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date())}catch(e){return ""}};
+const clock=tz=>{try{return new Intl.DateTimeFormat("zh-CN",{timeZone:tz,weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(now()))}catch(e){return ""}};
 async function loadWx(){await Promise.all([...new Set(places)].map(async k=>{const c=CITIES[k];if(!c)return;
   try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c[1]}&longitude=${c[2]}&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=auto`);
     if(!r.ok)return;const j=await r.json(),cu=j.current||{},dl=j.daily||{};
     if(typeof cu.temperature_2m==="number")wxData[k]={t:Math.round(cu.temperature_2m),code:Number(cu.weather_code)||0,day:cu.is_day!==0,hi:Math.round((dl.temperature_2m_max||[])[0]),lo:Math.round((dl.temperature_2m_min||[])[0])}}catch(e){}}));renderWx()}
+const fxKind=w=>{if(!w)return "";const c=w.code;return c===0?"clear":c<=2?"part":c===3?"cloud":c<=48?"fog":c<=67?"rain":c<=77?"snow":c<=82?"rain":c<=86?"snow":"storm"};
+const fxKey={};
+function cloudSvg(){return `<svg viewBox="0 0 48 36"><path d="M10 32h25a8 8 0 0 0 0-16 11 11 0 0 0-21-2A8 8 0 0 0 10 32z" fill="#fffaf0" stroke="${SKY}" stroke-width="1.6" stroke-linejoin="round"/></svg>`}
+function fxHtml(w){const k=fxKind(w);if(!k)return "";let h="";const R=(a,b)=>(a+Math.random()*(b-a)).toFixed(2);
+  if(k==="clear"||k==="part")h+=`<div class="glow"></div>`;
+  if(k==="part"||k==="cloud"||k==="rain"||k==="snow"||k==="storm"){const n=k==="part"?2:3;for(let i=0;i<n;i++)h+=`<div class="cl" style="--z:${R(14,24)}vmin;top:${R(2,40)}%;left:${R(0,70)}%;animation-duration:${R(9,16)}s;animation-delay:-${R(0,9)}s">${cloudSvg()}</div>`}
+  if(k==="fog")for(let i=0;i<5;i++)h+=`<div class="fog" style="top:${12+i*17}%;animation-delay:-${R(0,14)}s;opacity:${R(.4,.8)}"></div>`;
+  if(k==="snow")for(let i=0;i<48;i++)h+=`<i class="fl sn" style="--z:${R(7,14)}px;--dx:${R(-6,6)}vw;left:${R(0,100)}%;animation-duration:${R(7,14)}s;animation-delay:-${R(0,14)}s"></i>`;
+  if(k==="rain"||k==="storm")for(let i=0;i<46;i++)h+=`<i class="fl rn" style="--z:${R(14,26)}px;--dx:-2vw;left:${R(0,100)}%;animation-duration:${R(.9,1.5)}s;animation-delay:-${R(0,1.5)}s"></i>`;
+  if(k==="storm")h+=`<div class="flash"></div>`;
+  return h}
 function renderWx(){const me=people.indexOf(myId),order=me===0?[1,0]:[0,1];
-  $("wx").innerHTML=order.map(pi=>{const k=places[pi],c=CITIES[k];if(!c)return "";const w=wxData[k],them=me>=0&&pi!==me;
-    const lab=me<0?`${people[pi]} · ${c[0]}`:them?`${people[pi]} 那边 · ${c[0]}`:`我这边 · ${c[0]}`;
+  const bg=$("wxbg");if(bg.children.length!==2)bg.innerHTML=`<div class="wxh"></div><div class="wxh"></div>`;
+  order.forEach((pi,side)=>{const k=places[pi],c=CITIES[k],w=c?wxData[k]:null,half=bg.children[side],cap=$(side?"wxR":"wxL");
+    half.className="wxh "+(side?"mine":"them")+(w&&!w.day?" night":"");
+    const key=(k||"")+fxKind(w);if(fxKey[side]!==key){fxKey[side]=key;half.innerHTML=fxHtml(w)}
+    if(!c){cap.innerHTML="";return}
+    const lab=me<0?`${people[pi]} · ${c[0]}`:pi!==me?`${people[pi]} 那边 · ${c[0]}`:`我这边 · ${c[0]}`;
     const range=w&&Number.isFinite(w.lo)&&Number.isFinite(w.hi)?` · ${w.lo}°~${w.hi}°`:"";
-    return `<div class="${them?"them":""}">${wxIcon(w)}<div style="min-width:0"><div class="lb">${esc(lab)}</div><div><b>${w?w.t+"°":"–"}</b> <span class="ds">${w?WXT(w.code):"天气载入中"}</span></div><div class="lb">${esc(clock(c[3]))}${range}</div></div></div>`}).join("")
-    +(me<0?`<div class="wxwho"><button class="lk" id="wxWho" style="min-height:30px;padding:2px">我是谁？选一下，TA 那边的天气就会放在左边</button></div>`:"")}
-$("wx").addEventListener("click",e=>{if(e.target.id!=="wxWho")return;dayOpen=-1;modal("你是谁？","选一次就记住了",`<div class="row" style="justify-content:center">${people.map(p=>`<button class="btn" data-me="${esc(p)}">${esc(p)}</button>`).join("")}</div>`,"先不选")});
+    cap.innerHTML=`<div class="who">${esc(lab)}</div><div class="tp">${wxIcon(w)}<b>${w?w.t+"°":"–"}</b></div><div>${w?WXT(w.code):"天气载入中"}${range}</div><div class="lo">${esc(clock(c[3]))}</div>`
+      +(side===0&&me<0?`<button class="lk" id="wxWho">我是谁？选一下</button>`:"")});
+  $("wxL").setAttribute("aria-label",$("wxL").textContent);$("wxR").setAttribute("aria-label",$("wxR").textContent)}
+$("wxL").addEventListener("click",e=>{if(e.target.id!=="wxWho")return;dayOpen=-1;modal("你是谁？","选一次就记住了。对方那边的天气会放在左边。",`<div class="row" style="justify-content:center">${people.map(p=>`<button class="btn" data-me="${esc(p)}">${esc(p)}</button>`).join("")}</div>`,"先不选")});
 const urlCache={};
 async function fillPhotos(root){for(const im of root.querySelectorAll("img[data-photo]")){const p=im.dataset.photo;if(!p)continue;
   try{if(!urlCache[p]){const {data,error}=await sbc.storage.from("gifts").createSignedUrl(p,3600);if(error)throw error;urlCache[p]=data.signedUrl}im.src=urlCache[p]}catch(e){im.alt="照片没载入，刷新一下试试"}}}
@@ -383,7 +425,7 @@ function norm(d){d=d||{};
   return{title:String(d.title||"圣诞礼盒树").slice(0,30),sub:String(d.sub||"").slice(0,80),start,time,tzo,count:n,gifts}}
 
 /* gift state: opened in order, one unlocks per day */
-function states(){const now=Date.now();let prev=true;return cfg.gifts.map((g,i)=>{const at=+dayAt(cfg,i),o=!!opened[g.id],u=now>=at;
+function states(){const now=Date.now()+skew;let prev=true;return cfg.gifts.map((g,i)=>{const at=+dayAt(cfg,i),o=!!opened[g.id],u=now>=at;
   const s=o?"open":!u?"lock":prev?"ready":"wait";prev=prev&&o;return{g,i,at,s}})}
 const firstUnopened=()=>cfg.gifts.findIndex(g=>!opened[g.id]);
 
@@ -417,12 +459,13 @@ function hint(msg){hintMsg=msg;$("hint").textContent=msg;clearTimeout(hint.t);hi
 let lastKey=null;
 function tick(){
   if(!cfg)return;
-  const now=Date.now(),next=cfg.gifts.map((g,i)=>({i,at:+dayAt(cfg,i)})).find(x=>x.at>now);
+  const now=Date.now()+skew,next=cfg.gifts.map((g,i)=>({i,at:+dayAt(cfg,i)})).find(x=>x.at>now);
   $("cdwrap").hidden=!next;
   if(next){let s=Math.floor((next.at-now)/1000);$("cdlab").textContent=`第 ${next.i+1} 份礼物解锁还有`;
     $("cdD").textContent=Math.floor(s/86400);s%=86400;$("cdH").textContent=pad(Math.floor(s/3600));s%=3600;$("cdM").textContent=pad(Math.floor(s/60));$("cdS").textContent=pad(s%60)}
   const key=(next?next.i:-1)+"|"+curIdx(cfg);
-  if(lastKey!==null&&key!==lastKey){render();if(booted)loadTree().catch(()=>{})}lastKey=key;
+  const prev=lastKey;lastKey=key;
+  if(prev!==null&&key!==prev){render();if(booted)loadTree().catch(()=>{})}
 }
 
 let lastFocus=null,dayOpen=-1;
@@ -456,6 +499,7 @@ async function loadNotes(){const {data,error}=await sbc.from("notes").select("da
   notes=out;render();if(dayOpen>=0&&!$("wtxt"))$("mbody").innerHTML=dayBody(dayOpen)}
 async function saveNote(){const t=$("wtxt").value.trim().slice(0,200),k=dayKey(cfg,dayOpen);
   if(!canWrite||!myId)return;
+  if(skew){$("wstat").textContent="现在是调试时间，卡片不会保存。先点上面的“回到真实时间”。";return}
   $("wsave").disabled=true;$("wstat").textContent="正在挂上去…";
   try{const r=t?await sbc.from("notes").upsert({day:k,who:myId,t}):await sbc.from("notes").delete().eq("day",k).eq("who",myId);if(r.error)throw r.error;
     const days={...(notes[myId]||{})};if(t)days[k]={t,at:(days[k]&&days[k].at)||Date.now()};else delete days[k];notes[myId]=days;
@@ -481,8 +525,15 @@ function edRender(){resize();
   fillPhotos($("eGifts"));
   const last=draft.count-1;$("eWhen").textContent=`第 1 份：${whenStr(draft,0)}；最后一份（第 ${draft.count} 份）：${whenStr(draft,last)}。`;
 }
-function openEditor(){draft=JSON.parse(JSON.stringify(cfg));draft.people=[...people];draft.places=[...places];$("eP0").value=people[0];$("eP1").value=people[1];for(const n of [0,1]){$("eC"+n).innerHTML=Object.entries(CITIES).map(([k,c])=>`<option value="${k}">${c[0]}</option>`).join("");$("eC"+n).value=places[n]}$("eTitle").value=draft.title;$("eSub").value=draft.sub;$("eStart").value=draft.start;$("eTime").value=draft.time;$("eTz").value=String(draft.tzo);$("eCount").value=draft.count;$("estat").textContent="";edRender();$("eov").classList.add("show");$("eTitle").focus()}
+function openEditor(){$("eNow").value=localIn(new Date(skew?now():Math.max(Date.now(),+dayAt(cfg,0))));draft=JSON.parse(JSON.stringify(cfg));draft.people=[...people];draft.places=[...places];$("eP0").value=people[0];$("eP1").value=people[1];for(const n of [0,1]){$("eC"+n).innerHTML=Object.entries(CITIES).map(([k,c])=>`<option value="${k}">${c[0]}</option>`).join("");$("eC"+n).value=places[n]}$("eTitle").value=draft.title;$("eSub").value=draft.sub;$("eStart").value=draft.start;$("eTime").value=draft.time;$("eTz").value=String(draft.tzo);$("eCount").value=draft.count;$("estat").textContent="";edRender();$("eov").classList.add("show");$("eTitle").focus()}
 function closeEditor(){$("eov").classList.remove("show");$("editBtn").focus()}
+function setSkew(v){skew=v;store.set("xt-skew",v);const b=$("dbgBar");b.hidden=!v;
+  if(v)b.textContent="调试中：现在当作 "+new Intl.DateTimeFormat("zh-CN",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(now()))+" · 点这里回到真实时间";
+  render();renderWx()}
+const p2=n=>String(n).padStart(2,"0"),localIn=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}T${p2(d.getHours())}:${p2(d.getMinutes())}`;
+$("eNowGo").onclick=()=>{const v=$("eNow").value;if(!v)return;const t=new Date(v);if(isNaN(t))return;setSkew(+t-Date.now());closeEditor()};
+$("eNowOff").onclick=()=>{setSkew(0);$("eNow").value=localIn(new Date())};
+$("dbgBar").onclick=()=>setSkew(0);
 $("editBtn").onclick=openEditor;$("eclose").onclick=closeEditor;$("ecancel").onclick=closeEditor;
 $("eov").addEventListener("input",e=>{const t=e.target;
   if(t.id==="eP0"||t.id==="eP1")draft.people[+t.id.slice(2)]=t.value.trim().slice(0,12);else if(t.id==="eTitle")draft.title=t.value;else if(t.id==="eSub")draft.sub=t.value;
@@ -534,7 +585,7 @@ async function loadTree(){const [st,gs]=await Promise.all([sbc.from("settings").
   const pl=Array.isArray(d.places)?d.places.filter(k=>CITIES[k]):[];if(pl.length>=2)places=pl.slice(0,2);
   cfg=norm({...d,count:n,gifts});const saved=store.get("xt-who","");myId=people.includes(saved)?saved:"";render();renderWx()}
 async function boot(session){if(booted)return;booted=true;
-  canEdit=!!session&&String(session.user.email||"").toLowerCase()!==String(C.viewer||"").toLowerCase();canWrite=true;assets=canEdit;
+  canEdit=!!session&&String(session.user.email||"").toLowerCase()!==String(C.viewer||"").toLowerCase();canWrite=true;assets=canEdit;if(canEdit){const k=Number(store.get("xt-skew",0))||0;if(k)setSkew(k)}else if(skew)setSkew(0);
   $("lov").classList.remove("show");$("editBtn").hidden=!canEdit;$("outBtn").hidden=false;
   try{await loadTree()}catch(e){$("sub").textContent="树没载入，刷新一下试试。";return}
   loadNotes();setInterval(loadNotes,15000);loadWx();setInterval(loadWx,30*60000);setInterval(renderWx,30000);setInterval(()=>loadTree().catch(()=>{}),120000)}
