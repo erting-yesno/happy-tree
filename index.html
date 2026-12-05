@@ -235,7 +235,7 @@ h1 i.s::before{content:"";position:absolute;left:2%;right:2%;top:-.04em;height:.
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="config.js"></script>
+<script src="config.js?v=3"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -548,7 +548,10 @@ $("lform").addEventListener("submit",async e=>{e.preventDefault();if(!sbc)return
 $("outBtn").onclick=async()=>{await sbc.auth.signOut();location.reload()};
 async function start(){
   cfg=norm({});render();
-  if(!window.supabase||!C.url||!C.key){$("lstat").textContent="网站还没接上数据库（config.js 没填好）。";$("lgo").disabled=true;return}
+  if(!C.url||!C.key){$("lstat").textContent="网站还没接上数据库（config.js 没填好）。";$("lgo").disabled=true;return}
+  if(!window.supabase){$("lstat").textContent="正在连接…";for(const u of["https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"]){
+    await new Promise(ok=>{const sc=document.createElement("script");sc.src=u;sc.onload=sc.onerror=ok;document.head.appendChild(sc)});if(window.supabase)break}
+    if(!window.supabase){$("lstat").textContent="数据库组件没加载出来，换个网络或稍后刷新试试。";$("lgo").disabled=true;return}$("lstat").textContent=""}
   sbc=window.supabase.createClient(C.url,C.key);
   const {data}=await sbc.auth.getSession();if(data&&data.session)boot(data.session);else $("lcode").focus();
 }
