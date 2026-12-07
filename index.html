@@ -569,7 +569,6 @@ function confetti(bursts){const cv=$("cf"),ctx=cv.getContext("2d"),dpr=Math.min(
     if(alive&&age<6000)requestAnimationFrame(frame);else ctx.clearRect(0,0,W,H)})(t0)}
 function unbox(i,btn){return new Promise(done=>{
   const g=cfg.gifts[i];if(g&&g.asset){const tmp=document.createElement("div");tmp.innerHTML=`<img data-photo="${esc(g.asset)}">`;fillPhotos(tmp).catch(()=>{})}
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches){chime();setTimeout(done,250);return}
   const ub=$("ub"),fly=$("ubfly"),T=[];let fin=false,popped=false;
   const finish=()=>{if(fin)return;fin=true;T.forEach(clearTimeout);document.removeEventListener("keydown",key,true);ub.classList.add("out");done();setTimeout(()=>{ub.className="ub"},400)};
   const pop=()=>{if(popped)return;popped=true;ub.classList.remove("wait","shake");void ub.offsetWidth;ub.classList.add("pop");chime();
@@ -639,7 +638,7 @@ $("writeBtn").onclick=()=>{const c=curIdx(cfg);if(c<0)return hint(`第一天还�
 $("tags").addEventListener("click",e=>{const b=e.target.closest(".tag");if(b)showDay(+b.dataset.i)});
 $("pile").addEventListener("click",e=>{const b=e.target.closest(".gift");if(!b)return;const i=+b.dataset.i,s=states()[i];
   const shake=msg=>{b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");hint(msg)};
-  if(s.s==="lock"){if(canEdit)return showGift(i,true);return shake(`第 ${i+1} 份要到 ${whenStr(cfg,i)} 才能拆，${left(s.at)}，不许偷看。`)}
+  if(s.s==="lock"){if(canEdit)return unbox(i,b).then(()=>showGift(i,true));return shake(`第 ${i+1} 份要到 ${whenStr(cfg,i)} 才能拆，${left(s.at)}，不许偷看。`)}
   if(s.s==="wait")return shake(`要按顺序拆哦，先拆第 ${firstUnopened()+1} 份。`);
   if(s.s==="ready"){opened[s.g.id]=1;store.set("xt2-opened",opened);b.classList.add("open");b.classList.remove("ready");unbox(i,b).then(()=>{render();showGift(i);const o=$("ov");o.classList.add("gifted");setTimeout(()=>o.classList.remove("gifted"),700)})}else showGift(i)});
 $("close").onclick=hide;$("mok").onclick=hide;
