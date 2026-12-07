@@ -115,7 +115,7 @@ h1 i.s::before{content:"";position:absolute;left:2%;right:2%;top:-.04em;height:.
 .ed{width:min(680px,100%)}
 .ed h3{font:400 19px "ZCOOL KuaiLe","PingFang SC",sans-serif;color:var(--blue);margin:22px 0 8px}
 .ed label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
-.ed input[type=text],.ed input[type=date],.ed input[type=time],.ed input[type=number],.ed select,.ed textarea{width:100%;font-size:16px;padding:9px 11px;border:1.5px solid #d9b3b3;border-radius:10px;background:#fff;color:var(--ink)}
+.ed input[type=text],.ed input[type=date],.ed input[type=time],.ed input[type=number],.ed input[type=url],.ed select,.ed textarea{width:100%;font-size:16px;padding:9px 11px;border:1.5px solid #d9b3b3;border-radius:10px;background:#fff;color:var(--ink)}
 .ed textarea{min-height:56px;resize:vertical}
 .three{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
 .sm{min-height:44px;min-width:44px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;padding:0 12px}
@@ -138,6 +138,38 @@ h1 i.s::before{content:"";position:absolute;left:2%;right:2%;top:-.04em;height:.
 @keyframes ring{0%,100%{transform:rotate(0)}20%{transform:rotate(14deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(6deg)}80%{transform:rotate(-3deg)}}
 @media(prefers-reduced-motion:reduce){.mbtn[aria-pressed="true"] svg{animation:none}}
 .mbtn:focus-visible{outline:3px dashed var(--blue);outline-offset:3px}
+.ub{position:fixed;inset:0;z-index:12;display:none;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 55%,rgba(255,244,236,.92),rgba(246,168,189,.75) 55%,rgba(59,43,58,.6));opacity:0;transition:opacity .35s;cursor:pointer}
+.ub.show{display:grid}.ub.in{opacity:1}.ub.out{opacity:0;pointer-events:none}
+.ubrays{position:absolute;left:50%;top:50%;width:160vmax;height:160vmax;margin:-80vmax 0 0 -80vmax;opacity:0;transform:scale(.15);background:repeating-conic-gradient(rgba(255,226,110,.7) 0 6deg,rgba(255,226,110,0) 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 0,rgba(0,0,0,.5) 18%,transparent 42%);mask:radial-gradient(circle,#000 0,rgba(0,0,0,.5) 18%,transparent 42%);transition:transform .7s cubic-bezier(.2,.8,.3,1),opacity .4s}
+.ub.pop .ubrays{opacity:1;transform:scale(1);animation:spin 14s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.ubglow{position:absolute;left:50%;top:50%;width:70vmin;height:70vmin;margin:-35vmin 0 0 -35vmin;border-radius:50%;background:radial-gradient(circle,#fffbe6 0,rgba(255,240,170,.8) 30%,rgba(255,240,170,0) 68%);opacity:0;transform:scale(.3);transition:transform .5s cubic-bezier(.2,1.4,.4,1),opacity .3s}
+.ub.pop .ubglow{opacity:1;transform:scale(1)}
+.ubfly{position:relative;width:min(50vmin,300px);transition:transform .6s cubic-bezier(.25,1.25,.4,1)}
+.ubbox{transform-origin:50% 92%}
+.ubbox svg{width:100%;display:block;overflow:visible}
+.ubbox .lid{transform-box:fill-box;transform-origin:50% 100%}
+.ub.shake .ubbox{animation:wob 1s ease-in-out}
+@keyframes wob{0%{transform:none}12%{transform:rotate(-6deg) scale(1.03,.97)}26%{transform:rotate(6deg)}40%{transform:rotate(-7deg) scale(.97,1.04)}54%{transform:rotate(7deg)}68%{transform:rotate(-4deg) scale(1.04,.95)}82%{transform:translateY(4%) scale(1.1,.86)}100%{transform:translateY(4%) scale(1.12,.84)}}
+.ub.pop .ubbox{animation:squash .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes squash{0%{transform:translateY(4%) scale(1.12,.84)}45%{transform:translateY(-6%) scale(.92,1.1)}100%{transform:none}}
+.ub.pop .ubbox .lid{animation:lidfly 1.1s cubic-bezier(.15,.8,.3,1) forwards}
+@keyframes lidfly{0%{transform:none}100%{transform:translate(42%,-240%) rotate(48deg);opacity:0}}
+.ubt{position:absolute;left:0;right:0;top:max(9vh,40px);text-align:center;font:400 clamp(30px,7vmin,56px)/1.2 "ZCOOL KuaiLe","PingFang SC",sans-serif;color:var(--rose);text-shadow:3px 3px 0 var(--cream),-2px -2px 0 var(--cream),2px -2px 0 var(--cream),-2px 2px 0 var(--cream);opacity:0;transform:scale(.3) rotate(-6deg);transition:transform .5s cubic-bezier(.3,1.7,.5,1),opacity .2s;pointer-events:none}
+.ub.pop .ubt{opacity:1;transform:scale(1) rotate(-3deg)}
+.ubhint{position:absolute;bottom:max(12vh,60px);left:0;right:0;text-align:center;color:var(--blue);font:400 clamp(20px,4.4vmin,30px) "ZCOOL KuaiLe","PingFang SC",sans-serif;text-shadow:2px 2px 0 var(--cream);opacity:0;transition:opacity .3s;pointer-events:none}
+.ub.wait .ubhint{opacity:1;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.ub.wait .ubbox{animation:jig 1.6s ease-in-out infinite}
+@keyframes jig{0%,55%,100%{transform:none}62%{transform:rotate(-6deg) scale(1.03,.97)}70%{transform:rotate(6deg)}78%{transform:rotate(-4deg)}86%{transform:rotate(3deg) translateY(-3%)}94%{transform:none}}
+.ub.wait .ubfly{cursor:pointer}
+#cf{position:fixed;inset:0;width:100%;height:100%;z-index:13;pointer-events:none}
+.ov.gifted .card{animation:cardpop .6s cubic-bezier(.3,1.5,.5,1)}
+@keyframes cardpop{0%{transform:translateY(30%) scale(.4) rotate(-4deg);opacity:0}60%{opacity:1}100%{transform:none}}
+.song{margin-top:14px;display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.song .spot{width:100%;border:0;border-radius:12px;background:var(--pinkl)}
+.song .yt{aspect-ratio:16/9;height:auto}
+.songbtn{display:flex;align-items:center;justify-content:center;text-decoration:none;font-family:"ZCOOL KuaiLe","PingFang SC",sans-serif;font-size:17px}
 .lk{border:0;background:none;color:var(--blue);text-decoration:underline;cursor:pointer;font-size:14px;padding:10px 4px;min-height:44px}
 #lov{background:rgba(249,233,223,.72);backdrop-filter:blur(3px)}
 .wxbg{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);pointer-events:none;z-index:0}
@@ -231,6 +263,8 @@ h1 i.s::before{content:"";position:absolute;left:2%;right:2%;top:-.04em;height:.
   </form>
 </div>
 
+<div class="ub" id="ub" aria-hidden="true"><div class="ubrays"></div><div class="ubglow"></div><div class="ubt" id="ubt"></div><div class="ubfly" id="ubfly"><div class="ubbox" id="ubbox"></div></div><div class="ubhint">点一下，拆开它！</div></div>
+<canvas id="cf" aria-hidden="true"></canvas>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mh">
   <div class="card" id="mcard">
     <button class="x" id="close" aria-label="关闭">×</button>
@@ -429,7 +463,7 @@ function norm(d){d=d||{};
   const tzo=Number.isFinite(Number(d.tzo))&&d.tzo!==""&&d.tzo!=null?Math.max(-720,Math.min(840,Number(d.tzo))):540;
   let src=Array.isArray(d.gifts)?d.gifts.filter(g=>g&&typeof g==="object"):[];
   if(!d.start)src=[...src].sort((a,b)=>(Number(a.at)||0)-(Number(b.at)||0));
-  const gifts=[];for(let i=0;i<n;i++){const g=src[i]||{};gifts.push({id:String(g.id||"day"+(i+1)),asset:String(g.photo||g.asset||""),caption:String(g.caption||"").slice(0,300)})}
+  const gifts=[];for(let i=0;i<n;i++){const g=src[i]||{};gifts.push({id:String(g.id||"day"+(i+1)),asset:String(g.photo||g.asset||""),caption:String(g.caption||"").slice(0,300),song:String(g.song||"").slice(0,300)})}
   return{title:String(d.title||"圣诞礼盒树").slice(0,30),sub:String(d.sub||"").slice(0,80),start,time,tzo,count:n,gifts}}
 
 /* gift state: opened in order, one unlocks per day */
@@ -476,14 +510,20 @@ function tick(){
   if(prev!==null&&key!==prev){render();if(booted)loadTree().catch(()=>{})}
 }
 
-/* music box: Silent Night (Gruber, 1818, public domain), synthesised with Web Audio */
-const MB=(()=>{let ac=null,out=null,on=false,timer=null,t0=0,idx=0;
-  const B=.56;
-  const N={C4:60,D4:62,E4:64,F4:65,G4:67,A4:69,B4:71,C5:72,D5:74,E5:76,F5:77};
-  const mel=("G4 1.5,A4 .5,G4 1,E4 3,G4 1.5,A4 .5,G4 1,E4 3,D5 2,D5 1,B4 3,C5 2,C5 1,G4 3,"+
-    "A4 2,A4 1,C5 1.5,B4 .5,A4 1,G4 1.5,A4 .5,G4 1,E4 3,A4 2,A4 1,C5 1.5,B4 .5,A4 1,G4 1.5,A4 .5,G4 1,E4 3,"+
-    "D5 2,D5 1,F5 1.5,D5 .5,B4 1,C5 3,E5 3,C5 1.5,G4 .5,E4 1,G4 1.5,F4 .5,D4 1,C4 6").split(",").map(x=>{const [n,d]=x.split(" ");return [N[n],+d]});
-  const CH="CCCCGGCCFFCCFFCCGGCCCGCC".split(""),ROOT={C:48,G:43,F:41},FIFTH={C:55,G:50,F:48};
+/* music box: public-domain carols, one per day in rotation, synthesised with Web Audio */
+const MB=(()=>{let ac=null,out=null,on=false,timer=null,t0=0,idx=0,B=.5,EV=[],LEN=0,cur=-1;
+  const SONGS=[
+    {name:"平安夜",b:.56,m:3,ch:"CCCCGGCCFFCCFFCCGGCCCGCC",mel:"G4 1.5,A4 .5,G4 1,E4 3,G4 1.5,A4 .5,G4 1,E4 3,D5 2,D5 1,B4 3,C5 2,C5 1,G4 3,A4 2,A4 1,C5 1.5,B4 .5,A4 1,G4 1.5,A4 .5,G4 1,E4 3,A4 2,A4 1,C5 1.5,B4 .5,A4 1,G4 1.5,A4 .5,G4 1,E4 3,D5 2,D5 1,F5 1.5,D5 .5,B4 1,C5 3,E5 3,C5 1.5,G4 .5,E4 1,G4 1.5,F4 .5,D4 1,C4 6"},
+    {name:"铃儿响叮当",b:.36,m:4,ch:"CCCCFCGGCCCCFCGC",mel:"E4 1,E4 1,E4 2,E4 1,E4 1,E4 2,E4 1,G4 1,C4 1.5,D4 .5,E4 4,F4 1,F4 1,F4 1.5,F4 .5,F4 1,E4 1,E4 1,E4 .5,E4 .5,E4 1,D4 1,D4 1,E4 1,D4 2,G4 2,E4 1,E4 1,E4 2,E4 1,E4 1,E4 2,E4 1,G4 1,C4 1.5,D4 .5,E4 4,F4 1,F4 1,F4 1.5,F4 .5,F4 1,E4 1,E4 1,E4 .5,E4 .5,G4 1,G4 1,F4 1,D4 1,C4 4"},
+    {name:"祝你圣诞快乐",b:.42,m:3,ch:"GCFDGEFGC",mel:"R 2,G4 1,C5 1,C5 .5,D5 .5,C5 .5,B4 .5,A4 1,A4 1,A4 1,D5 1,D5 .5,E5 .5,D5 .5,C5 .5,B4 1,G4 1,G4 1,E5 1,E5 .5,F5 .5,E5 .5,D5 .5,C5 1,A4 1,G4 .5,G4 .5,A4 1,D5 1,B4 1,C5 3"},
+    {name:"装饰大厅",b:.38,m:4,ch:"CCGCCCGCGCDGCCFC",mel:"G4 1.5,F4 .5,E4 1,D4 1,C4 1,D4 1,E4 1,C4 1,D4 .5,E4 .5,F4 .5,D4 .5,E4 1.5,D4 .5,C4 1,B3 1,C4 2,G4 1.5,F4 .5,E4 1,D4 1,C4 1,D4 1,E4 1,C4 1,D4 .5,E4 .5,F4 .5,D4 .5,E4 1.5,D4 .5,C4 1,B3 1,C4 2,D4 1.5,E4 .5,F4 1,D4 1,E4 1.5,F4 .5,G4 1,D4 1,E4 .5,F#4 .5,G4 1,A4 .5,B4 .5,C5 1,B4 1,A4 1,G4 2,G4 1.5,F4 .5,E4 1,D4 1,C4 1,D4 1,E4 1,C4 1,A4 .5,A4 .5,A4 .5,A4 .5,G4 1.5,F4 .5,E4 1,D4 1,C4 2"}];
+  const NV={C:0,D:2,E:4,F:5,G:7,A:9,B:11},ROOT={C:48,D:50,E:52,F:41,G:43,A:45};
+  const midi=n=>{const r=/^([A-G])(#?)(\d)$/.exec(n);return r?12*(+r[3]+1)+NV[r[1]]+(r[2]?1:0):null};
+  function pick(){let d=0;try{d=cfg?Math.max(0,Math.min(curIdx(cfg),cfg.count-1)):0}catch(e){}return d%SONGS.length}
+  function build(si){const S=SONGS[si];cur=si;B=S.b;EV=[];let pos=0;
+    S.mel.split(",").forEach(x=>{const [n,d]=x.split(" "),m=midi(n);if(m!==null)EV.push([pos,m+12,.2,Math.max(1.2,+d*B*1.6)]);pos+=+d});
+    LEN=pos+S.m;for(let b=0;b<S.ch.length;b++){const r=ROOT[S.ch[b]]+12,x=b*S.m;EV.push([x,r,.11,2.2]);for(let k=1;k<S.m;k++)EV.push([x+k,(S.m===4&&k===2)?r+12:r+7,.06,1.4])}
+    EV.sort((a,b)=>a[0]-b[0])}
   const hz=m=>440*Math.pow(2,(m-69)/12);
   function ding(m,t,vol,len){const o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain(),g2=ac.createGain();
     o.type="sine";o2.type="sine";o.frequency.value=hz(m);o2.frequency.value=hz(m)*4.02;
@@ -493,30 +533,73 @@ const MB=(()=>{let ac=null,out=null,on=false,timer=null,t0=0,idx=0;
   function init(){if(ac)return true;const A=window.AudioContext||window.webkitAudioContext;if(!A)return false;ac=new A();
     out=ac.createGain();out.gain.value=.5;const dl=ac.createDelay(),fb=ac.createGain(),wet=ac.createGain();dl.delayTime.value=.23;fb.gain.value=.28;wet.gain.value=.22;
     out.connect(ac.destination);out.connect(dl);dl.connect(fb).connect(dl);dl.connect(wet).connect(ac.destination);return true}
-  const EV=[];let pos=0;mel.forEach(([m,d])=>{EV.push([pos,m+12,.2,Math.max(1.2,d*B*1.6)]);pos+=d});
-  const LEN=pos+3;for(let b=0;b<CH.length;b++){const c=CH[b],x=b*3;EV.push([x,ROOT[c]+12,.11,2.2],[x+1,FIFTH[c]+12,.06,1.4],[x+2,FIFTH[c]+12,.06,1.4])}
-  EV.sort((a,b)=>a[0]-b[0]);
   function pump(){if(!on)return;const horizon=ac.currentTime+1.2;
-    while(true){const e=EV[idx],t=t0+e[0]*B;if(t>horizon)break;if(t>ac.currentTime-.05)ding(e[1],t,e[2],e[3]);idx++;if(idx>=EV.length){idx=0;t0+=LEN*B}}
+    while(true){const e=EV[idx],t=t0+e[0]*B;if(t>horizon)break;if(t>ac.currentTime-.05)ding(e[1],t,e[2],e[3]);idx++;if(idx>=EV.length){idx=0;t0+=LEN*B;const n=pick();if(n!==cur)build(n)}}
     timer=setTimeout(pump,300)}
   function wake(){if(on&&ac&&ac.state!=="running")ac.resume().catch(()=>{})}
   document.addEventListener("visibilitychange",()=>{if(!ac||!on)return;if(document.hidden)ac.suspend().catch(()=>{});else wake()});
   document.addEventListener("pointerdown",wake,true);
-  return{get on(){return on},start(){if(!init())return false;ac.resume();if(on)return true;on=true;out.gain.cancelScheduledValues(ac.currentTime);out.gain.setValueAtTime(.5,ac.currentTime);t0=ac.currentTime+.15;idx=0;pump();return true},
-    stop(){on=false;clearTimeout(timer);if(ac){out.gain.setTargetAtTime(0,ac.currentTime,.15)}},
-    chime(){if(!init())return;ac.resume();const t=ac.currentTime+.02;if(!on)out.gain.setValueAtTime(.5,t);[84,88,91,96].forEach((m,k)=>ding(m,t+k*.09,.16,1.6))}}})();
+  return{get on(){return on},get name(){return SONGS[pick()].name},start(){if(!init())return false;ac.resume();if(on)return true;on=true;build(pick());out.gain.cancelScheduledValues(ac.currentTime);out.gain.setValueAtTime(.5,ac.currentTime);t0=ac.currentTime+.15;idx=0;pump();return true},
+    stop(){on=false;clearTimeout(timer);if(ac){out.gain.cancelScheduledValues(ac.currentTime);out.gain.setTargetAtTime(0,ac.currentTime,.08);setTimeout(()=>{if(!on&&ac)ac.suspend().catch(()=>{})},500)}},
+    chime(){if(!init())return;ac.resume();const t=ac.currentTime+.02;if(!on){out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(.5,t);setTimeout(()=>{if(!on&&ac)ac.suspend().catch(()=>{})},2500)}[84,88,91,96].forEach((m,k)=>ding(m,t+k*.09,.16,1.6))}}})();
 const chime=()=>{try{MB.chime()}catch(e){}};
-function setMusic(v){const ok=v?MB.start():(MB.stop(),true);const b=$("musicBtn");b.setAttribute("aria-pressed",String(!!v&&ok));$("musicTxt").textContent=v&&ok?"音乐开着":"音乐";store.set("xt-music",!!v&&ok)}
+function setMusic(v){const ok=v?MB.start():(MB.stop(),true);const b=$("musicBtn");b.setAttribute("aria-pressed",String(!!v&&ok));$("musicTxt").textContent=v&&ok?"今天："+MB.name+" · 点我关":"音乐";store.set("xt-music",!!v&&ok)}
 $("musicBtn").onclick=()=>setMusic(!MB.on);
 if(store.get("xt-music",false)){const go=()=>{document.removeEventListener("pointerdown",go,true);document.removeEventListener("keydown",go,true);if(!MB.on)setMusic(true)};
   document.addEventListener("pointerdown",go,true);document.addEventListener("keydown",go,true);$("musicTxt").textContent="点任意处继续放音乐"}
 
+/* unboxing: box flies to centre, wobbles, lid pops, rays + confetti, then the gift card */
+function confetti(bursts){const cv=$("cf"),ctx=cv.getContext("2d"),dpr=Math.min(2,window.devicePixelRatio||1),W=innerWidth,H=innerHeight;
+  cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  const COLS=[PINK,RED,YEL,SKY,BLUE,"#9fd0aa",PINKL,CREAM],P=[];
+  bursts.forEach(([x,y,ang,spread,n,sp,delay])=>{for(let k=0;k<n;k++){const a=ang+(Math.random()-.5)*spread,v=sp*(.45+Math.random()*.75);
+    P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:Math.random()*6.3,vr:(Math.random()-.5)*.35,s:6+Math.random()*9,k:Math.floor(Math.random()*5),c:COLS[Math.floor(Math.random()*COLS.length)],w:Math.random()*6.3,d:delay})}});
+  const heart=(s)=>{ctx.beginPath();ctx.moveTo(0,s*.35);ctx.bezierCurveTo(-s*.9,-s*.2,-s*.4,-s*.9,0,-s*.35);ctx.bezierCurveTo(s*.4,-s*.9,s*.9,-s*.2,0,s*.35);ctx.fill()};
+  const star=(s)=>{ctx.beginPath();for(let q=0;q<10;q++){const rr=q%2?s*.42:s,a=q*Math.PI/5-Math.PI/2;ctx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}ctx.closePath();ctx.fill()};
+  const t0=performance.now();let last=t0;
+  (function frame(now){const dt=Math.min(2,(now-last)/16.7);last=now;ctx.clearRect(0,0,W,H);let alive=0;const age=now-t0;
+    for(const p of P){if(age<p.d)continue;p.vy+=.32*dt;p.vx*=Math.pow(.985,dt);p.vy*=Math.pow(.99,dt);p.x+=p.vx*dt+Math.sin(p.w+=.08*dt)*.6;p.y+=p.vy*dt;p.r+=p.vr*dt;
+      if(p.y>H+30)continue;alive++;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.strokeStyle=BLUE;ctx.lineWidth=1;
+      if(p.k===0){ctx.scale(1,Math.abs(Math.cos(p.w)));ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2)}
+      else if(p.k===1){ctx.beginPath();ctx.arc(0,0,p.s/3,0,7);ctx.fill()}
+      else if(p.k===2)heart(p.s*.8);else if(p.k===3){ctx.fillStyle=p.c===CREAM?YEL:p.c;star(p.s*.6)}
+      else{ctx.scale(Math.abs(Math.cos(p.w)),1);ctx.fillRect(-p.s*.12,-p.s*.7,p.s*.24,p.s*1.4)}
+      ctx.restore()}
+    if(alive&&age<6000)requestAnimationFrame(frame);else ctx.clearRect(0,0,W,H)})(t0)}
+function unbox(i,btn){return new Promise(done=>{
+  const g=cfg.gifts[i];if(g&&g.asset){const tmp=document.createElement("div");tmp.innerHTML=`<img data-photo="${esc(g.asset)}">`;fillPhotos(tmp).catch(()=>{})}
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){chime();setTimeout(done,250);return}
+  const ub=$("ub"),fly=$("ubfly"),T=[];let fin=false,popped=false;
+  const finish=()=>{if(fin)return;fin=true;T.forEach(clearTimeout);document.removeEventListener("keydown",key,true);ub.classList.add("out");done();setTimeout(()=>{ub.className="ub"},400)};
+  const pop=()=>{if(popped)return;popped=true;ub.classList.remove("wait","shake");void ub.offsetWidth;ub.classList.add("pop");chime();
+    const r=fly.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.35,W=innerWidth,H=innerHeight;
+    confetti([[cx,cy,-Math.PI/2,2.2,110,17,0],[0,H,-Math.PI/3,.6,45,22,180],[W,H,-Math.PI*2/3,.6,45,22,180]]);
+    T.push(setTimeout(finish,1500))};
+  const key=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();popped?finish():pop()}else if(e.key==="Escape"){e.preventDefault();pop();finish()}};
+  document.addEventListener("keydown",key,true);
+  $("ubbox").innerHTML=giftSVG(BOX[i%BOX.length],.8);$("ubt").textContent=`第 ${i+1} 份礼物！`;
+  ub.className="ub show";ub.onclick=()=>{popped?finish():pop()};
+  const a=btn.getBoundingClientRect(),b=fly.getBoundingClientRect();
+  fly.style.transition="none";fly.style.transform=`translate(${a.left+a.width/2-(b.left+b.width/2)}px,${a.top+a.height/2-(b.top+b.height/2)}px) scale(${a.width/b.width})`;
+  fly.getBoundingClientRect();fly.style.transition="";
+  requestAnimationFrame(()=>{ub.classList.add("in");fly.style.transform=""});
+  T.push(setTimeout(()=>{if(!popped)ub.classList.add("wait")},700))})}
+
 let lastFocus=null,dayOpen=-1;
 function modal(h,meta,body,ok="收下啦"){lastFocus=document.activeElement;$("mh").textContent=h;$("mmeta").textContent=meta;$("mbody").innerHTML=body;$("mok").textContent=ok;$("mok").className=ok==="收下啦"?"btn pri":"btn";$("ov").classList.add("show");$("mok").focus()}
 function hide(){dayOpen=-1;$("ov").classList.remove("show");lastFocus&&lastFocus.focus()}
+function songHtml(u){u=String(u||"").trim();if(!/^https:\/\/[^\s"'<>]+$/.test(u))return "";
+  const sp=/^https:\/\/open\.spotify\.com\/(?:intl-[a-z-]+\/)?(track|album|playlist|episode)\/([A-Za-z0-9]{10,40})/.exec(u);
+  const emb=sp?`<iframe class="spot" title="一起听" src="https://open.spotify.com/embed/${sp[1]}/${sp[2]}?utm_source=generator&theme=0" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`:"";
+  const endM=/#end=(\d{1,4})$/.exec(u),end=endM?+endM[1]:0;u=u.replace(/#end=\d+$/,"");
+  const yt=/^https:\/\/(?:www\.|m\.|music\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/.exec(u);
+  const st=(/[?&](?:t|start)=(\d+)/.exec(u)||[])[1]||0;
+  const ytE=yt?`<iframe class="spot yt" title="一起听" src="https://www.youtube-nocookie.com/embed/${yt[1]}?start=${st}${end?`&end=${end}`:""}&autoplay=1&rel=0&playsinline=1&modestbranding=1" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`:"";
+  return `<div class="song">${emb||ytE}${yt&&end?"":`<a class="btn songbtn" href="${esc(u)}" target="_blank" rel="noopener">♪ 一起听这首歌</a>`}</div>`}
 function showGift(i,preview){const g=cfg.gifts[i];
   const pic=g.asset?`<div class="pic"><img alt="第 ${i+1} 份礼物的照片" data-photo="${esc(g.asset)}"></div>`:(g.caption?"":`<div class="pic ph">${canEdit?"这一份还空着，点“布置这棵树”放一张照片、写几句话。":"这一份礼物还在路上。"}</div>`);
-  modal(`第 ${i+1} 份礼物`,preview?`预览 · ${whenStr(cfg,i)} 才会解锁`:`${md(cfg,i)}的礼物`,`<div class="photo">${pic}${g.caption?`<div class="cap">${esc(g.caption)}</div>`:""}</div>`);fillPhotos($("mbody"));
+  modal(`第 ${i+1} 份礼物`,preview?`预览 · ${whenStr(cfg,i)} 才会解锁`:`${md(cfg,i)}的礼物`,`<div class="photo">${pic}${g.caption?`<div class="cap">${esc(g.caption)}</div>`:""}</div>${songHtml(g.song)}`);
+  if(g.song&&!preview&&MB.on)setMusic(false);fillPhotos($("mbody"));
 }
 
 /* day cards */
@@ -557,14 +640,14 @@ $("pile").addEventListener("click",e=>{const b=e.target.closest(".gift");if(!b)r
   const shake=msg=>{b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");hint(msg)};
   if(s.s==="lock"){if(canEdit)return showGift(i,true);return shake(`第 ${i+1} 份要到 ${whenStr(cfg,i)} 才能拆，${left(s.at)}，不许偷看。`)}
   if(s.s==="wait")return shake(`要按顺序拆哦，先拆第 ${firstUnopened()+1} 份。`);
-  if(s.s==="ready"){opened[s.g.id]=1;store.set("xt2-opened",opened);chime();b.classList.add("open");b.classList.remove("ready");setTimeout(()=>{render();showGift(i)},550)}else showGift(i)});
+  if(s.s==="ready"){opened[s.g.id]=1;store.set("xt2-opened",opened);b.classList.add("open");b.classList.remove("ready");unbox(i,b).then(()=>{render();showGift(i);const o=$("ov");o.classList.add("gifted");setTimeout(()=>o.classList.remove("gifted"),700)})}else showGift(i)});
 $("close").onclick=hide;$("mok").onclick=hide;
 $("ov").addEventListener("click",e=>{if(e.target===$("ov"))hide()});
 
 /* editor */
-function resize(){const n=draft.count;while(draft.gifts.length<n)draft.gifts.push({id:"day"+Date.now().toString(36)+draft.gifts.length,asset:"",caption:""})}
+function resize(){const n=draft.count;while(draft.gifts.length<n)draft.gifts.push({id:"day"+Date.now().toString(36)+draft.gifts.length,asset:"",caption:"",song:""})}
 function edRender(){resize();
-  $("eGifts").innerHTML=draft.gifts.slice(0,draft.count).map((g,i)=>`<div class="gi"><div class="th" id="th${i}">${g.asset?`<img alt="" data-photo="${esc(g.asset)}">`:"还没有照片"}</div><div><h4>第 ${i+1} 份 · ${md(draft,i)}</h4><label for="gc${i}">想对 TA 说的话</label><textarea id="gc${i}" data-i="${i}" maxlength="300" placeholder="会写在照片下面">${esc(g.caption)}</textarea></div><div class="acts">${assets?`<label class="sm file">${g.asset?"换一张照片":"上传照片"}<input type="file" accept="image/*" data-up="${i}"></label>`:`<span class="meta">这里不能上传照片</span>`}${g.asset?`<button class="sm" data-rm="${i}">拿掉照片</button>`:""}</div></div>`).join("");
+  $("eGifts").innerHTML=draft.gifts.slice(0,draft.count).map((g,i)=>`<div class="gi"><div class="th" id="th${i}">${g.asset?`<img alt="" data-photo="${esc(g.asset)}">`:"还没有照片"}</div><div><h4>第 ${i+1} 份 · ${md(draft,i)}</h4><label for="gc${i}">想对 TA 说的话</label><textarea id="gc${i}" data-i="${i}" maxlength="300" placeholder="会写在照片下面">${esc(g.caption)}</textarea><label for="gs${i}">歌曲链接（可以不填，Spotify / QQ音乐 / 网易云…）</label><input type="url" id="gs${i}" data-song="${i}" maxlength="300" placeholder="https://www.youtube.com/watch?v=…" value="${esc((g.song||"").replace(/#end=\d+$/,""))}"><label for="ge${i}">只放前几秒（只对 YouTube 有用，不填就放整首）</label><input type="number" id="ge${i}" data-songend="${i}" min="5" max="600" inputmode="numeric" placeholder="比如 45" value="${((/#end=(\d+)$/.exec(g.song||"")||[])[1])||""}"></div><div class="acts">${assets?`<label class="sm file">${g.asset?"换一张照片":"上传照片"}<input type="file" accept="image/*" data-up="${i}"></label>`:`<span class="meta">这里不能上传照片</span>`}${g.asset?`<button class="sm" data-rm="${i}">拿掉照片</button>`:""}</div></div>`).join("");
   fillPhotos($("eGifts"));
   const last=draft.count-1;$("eWhen").textContent=`第 1 份：${whenStr(draft,0)}；最后一份（第 ${draft.count} 份）：${whenStr(draft,last)}。`;
 }
@@ -580,6 +663,7 @@ $("dbgBar").onclick=()=>setSkew(0);
 $("editBtn").onclick=openEditor;$("eclose").onclick=closeEditor;$("ecancel").onclick=closeEditor;
 $("eov").addEventListener("input",e=>{const t=e.target;
   if(t.id==="eP0"||t.id==="eP1")draft.people[+t.id.slice(2)]=t.value.trim().slice(0,12);else if(t.id==="eTitle")draft.title=t.value;else if(t.id==="eSub")draft.sub=t.value;
+  else if(t.dataset.song!==undefined||t.dataset.songend!==undefined){const k=+(t.dataset.song??t.dataset.songend),u=$("gs"+k).value.trim(),e=parseInt($("ge"+k).value)||0;draft.gifts[k].song=u?u+(e>0?"#end="+Math.min(600,e):""):""}
   else if(t.dataset.i!==undefined)draft.gifts[+t.dataset.i].caption=t.value});
 $("eov").addEventListener("change",async e=>{const t=e.target;
   if(t.id==="eStart"){if(/^\d{4}-\d{2}-\d{2}$/.test(t.value)){draft.start=t.value;edRender()}return}
@@ -603,7 +687,8 @@ async function shrink(f){let bm;try{bm=await createImageBitmap(f)}catch(e){throw
   return await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(),"image/jpeg",.86))}catch(e){return f}}
 async function saveAll(c,ppl){const data={title:c.title,sub:c.sub,start:c.start,time:c.time,tzo:c.tzo,count:c.count,people:ppl,places:draft.places};
   let r=await sbc.from("settings").upsert({id:1,data});if(r.error)throw r.error;
-  r=await sbc.from("gifts").upsert(c.gifts.map((g,i)=>({day:i+1,photo:g.asset,caption:g.caption,unlock_at:dayAt(c,i).toISOString()})));if(r.error)throw r.error;
+  const withSong=c.gifts.some(g=>g.song);r=await sbc.from("gifts").upsert(c.gifts.map((g,i)=>Object.assign({day:i+1,photo:g.asset,caption:g.caption,unlock_at:dayAt(c,i).toISOString()},withSong?{song:g.song||""}:{})));
+  if(r.error){if(withSong&&/song/.test(r.error.message||""))throw new Error("数据库还没有“歌曲链接”这一栏：先在 Supabase 的 SQL Editor 运行新加的那一行。");throw r.error}
   r=await sbc.from("gifts").delete().gt("day",c.count);if(r.error)throw r.error}
 $("esave").onclick=async()=>{
   const clean=norm({...draft,gifts:draft.gifts.slice(0,draft.count)});
@@ -622,10 +707,10 @@ function useDemo(msg){demo=true;canWrite=true;myId="me";
   cfg=norm({title:"给你的圣诞树",start:`${yr}-12-06`,time:"14:00",tzo:540,count:17,gifts:[]});notes={};
   $("note").textContent=msg;$("note").hidden=false;render()}
 const C=(window.TREE&&window.TREE.url)?window.TREE:{url:"https://zvlmiluxhzjtuaqivnhu.supabase.co",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp2bG1pbHV4aHpqdHVhcWl2bmh1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0Njc1OTIsImV4cCI6MjExMjA0MzU5Mn0.c2zLsdh5nhz1PndYslyzdW1zNerR_0O6B3A6muN04fc",viewer:"tree@example.com"};let sbc=null,booted=false;
-async function loadTree(){const [st,gs]=await Promise.all([sbc.from("settings").select("data").eq("id",1).maybeSingle(),sbc.from("gifts").select("day,photo,caption")]);
+async function loadTree(){const [st,gs]=await Promise.all([sbc.from("settings").select("data").eq("id",1).maybeSingle(),sbc.from("gifts").select("*")]);
   if(st.error)throw st.error;const d=(st.data&&st.data.data)||{},rows=gs.data||[];
   const ps=(Array.isArray(d.people)?d.people:[]).map(x=>String(x).trim().slice(0,12)).filter(Boolean);if(ps.length>=2)people=ps.slice(0,2);
-  const n=Math.min(MAXN,Math.max(1,parseInt(d.count)||17)),gifts=[];for(let i=0;i<n;i++){const r=rows.find(x=>x.day===i+1);gifts.push({photo:r?r.photo:"",caption:r?r.caption:""})}
+  const n=Math.min(MAXN,Math.max(1,parseInt(d.count)||17)),gifts=[];for(let i=0;i<n;i++){const r=rows.find(x=>x.day===i+1);gifts.push({photo:r?r.photo:"",caption:r?r.caption:"",song:r&&r.song?r.song:""})}
   const pl=Array.isArray(d.places)?d.places.filter(k=>CITIES[k]):[];if(pl.length>=2)places=pl.slice(0,2);
   cfg=norm({...d,count:n,gifts});const saved=store.get("xt-who","");myId=people.includes(saved)?saved:"";render();renderWx()}
 async function boot(session){if(booted)return;booted=true;
