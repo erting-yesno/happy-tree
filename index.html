@@ -294,7 +294,8 @@ h1 i.s::before{content:"";position:absolute;left:2%;right:2%;top:-.04em;height:.
     </div>
     <p class="meta" id="eWhen"></p>
     <div class="dbg"><label for="eNow">调试：假装现在是（按你这台电脑的时间，只在你这里生效，对方看不到）</label>
-      <div class="row"><input type="datetime-local" id="eNow" step="60"><button class="btn" type="button" id="eNowGo">用这个时间看看</button><button class="lk" type="button" id="eNowOff">回到真实时间</button></div></div>
+      <div class="row"><input type="datetime-local" id="eNow" step="60"><button class="btn" type="button" id="eNowGo">用这个时间看看</button><button class="lk" type="button" id="eNowOff">回到真实时间</button></div>
+      <div class="row"><button class="lk" type="button" id="eReset">重置拆礼物记录（只清这台电脑的，可以再看一次拆礼物动画）</button></div></div>
     <h3>每天的礼物</h3>
     <div id="eGifts"></div>
     <div class="row sticky"><span class="status" id="estat"></span><button class="btn" id="ecancel">取消</button><button class="btn pri" id="esave">保存</button></div>
@@ -658,6 +659,7 @@ function setSkew(v){skew=v;store.set("xt-skew",v);const b=$("dbgBar");b.hidden=!
   render();renderWx()}
 const p2=n=>String(n).padStart(2,"0"),localIn=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}T${p2(d.getHours())}:${p2(d.getMinutes())}`;
 $("eNowGo").onclick=()=>{const v=$("eNow").value;if(!v)return;const t=new Date(v);if(isNaN(t))return;setSkew(+t-Date.now());closeEditor()};
+$("eReset").onclick=()=>{opened={};store.set("xt2-opened",opened);render();const b=$("eReset"),t=b.textContent;b.textContent="✓ 已重置，关掉布置页面去点礼物试试";setTimeout(()=>b.textContent=t,3000)};
 $("eNowOff").onclick=()=>{setSkew(0);$("eNow").value=localIn(new Date())};
 $("dbgBar").onclick=()=>setSkew(0);
 $("editBtn").onclick=openEditor;$("eclose").onclick=closeEditor;$("ecancel").onclick=closeEditor;
