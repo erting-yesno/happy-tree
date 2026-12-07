@@ -640,7 +640,7 @@ $("pile").addEventListener("click",e=>{const b=e.target.closest(".gift");if(!b)r
   const shake=msg=>{b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");hint(msg)};
   if(s.s==="lock"){if(canEdit)return unbox(i,b).then(()=>showGift(i,true));return shake(`第 ${i+1} 份要到 ${whenStr(cfg,i)} 才能拆，${left(s.at)}，不许偷看。`)}
   if(s.s==="wait")return shake(`要按顺序拆哦，先拆第 ${firstUnopened()+1} 份。`);
-  if(s.s==="ready"){opened[s.g.id]=1;store.set("xt2-opened",opened);b.classList.add("open");b.classList.remove("ready");unbox(i,b).then(()=>{render();showGift(i);const o=$("ov");o.classList.add("gifted");setTimeout(()=>o.classList.remove("gifted"),700)})}else showGift(i)});
+  if(s.s==="ready"){opened[s.g.id]=1;store.set("xt2-opened",opened);b.classList.add("open");b.classList.remove("ready");unbox(i,b).then(()=>{render();showGift(i);const o=$("ov");o.classList.add("gifted");setTimeout(()=>o.classList.remove("gifted"),700)})}else if(canEdit)unbox(i,b).then(()=>showGift(i));else showGift(i)});
 $("close").onclick=hide;$("mok").onclick=hide;
 $("ov").addEventListener("click",e=>{if(e.target===$("ov"))hide()});
 
