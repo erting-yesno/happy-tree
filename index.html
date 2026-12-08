@@ -292,6 +292,8 @@ h1 i.s::before{content:"";position:absolute;left:2%;right:2%;top:-.04em;height:.
       <div><label for="eTz">按哪里的时间</label><select id="eTz"><option value="540">韩国时间</option><option value="480">中国时间</option><option value="-300">美东时间</option><option value="-360">美中时间</option><option value="-480">美西时间</option></select></div>
       <div><label for="eCount">一共几天（1–19）</label><input type="number" id="eCount" min="1" max="19" inputmode="numeric"></div>
     </div>
+    <label for="eSkip">暂停的日子：这些天不开礼物，后面的礼物自动往后推一天（日期用 2026-12-08 这种写法，多个用逗号隔开）</label>
+    <div class="row"><input type="text" id="eSkip" placeholder="没有就空着"><button class="btn" type="button" id="eSkipToday">今天停一天</button></div>
     <p class="meta" id="eWhen"></p>
     <div class="dbg"><label for="eNow">调试：假装现在是（按你这台电脑的时间，只在你这里生效，对方看不到）</label>
       <div class="row"><input type="datetime-local" id="eNow" step="60"><button class="btn" type="button" id="eNowGo">用这个时间看看</button><button class="lk" type="button" id="eNowOff">回到真实时间</button></div>
@@ -399,8 +401,10 @@ const TZ={"540":"韩国时间","480":"中国时间","-300":"美东时间","-360"
 const tzName=o=>TZ[String(o)]||`UTC${o>=0?"+":""}${o/60}`;
 const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 /* schedule is anchored to one time zone (c.tzo minutes east of UTC) so both people share the same days */
-function dayAt(c,i){const [Y,M,D]=c.start.split("-").map(Number),[h,m]=c.time.split(":").map(Number);return new Date(Date.UTC(Y,M-1,D+i,h,m)-c.tzo*60000)}
-function anchorDate(c,i){const [Y,M,D]=c.start.split("-").map(Number);return new Date(Date.UTC(Y,M-1,D+i))}
+/* paused days (c.skip, dates in the tree's zone) push every later gift back one day */
+function offs(c,i){const sk=c.skip||[];if(!sk.length)return i;const [Y,M,D]=c.start.split("-").map(Number);let o=0,k=0;for(;;o++){const key=new Date(Date.UTC(Y,M-1,D+o)).toISOString().slice(0,10);if(sk.includes(key))continue;if(k===i)return o;k++}}
+function dayAt(c,i){const [Y,M,D]=c.start.split("-").map(Number),[h,m]=c.time.split(":").map(Number);return new Date(Date.UTC(Y,M-1,D+offs(c,i),h,m)-c.tzo*60000)}
+function anchorDate(c,i){const [Y,M,D]=c.start.split("-").map(Number);return new Date(Date.UTC(Y,M-1,D+offs(c,i)))}
 const dayKey=(c,i)=>{const d=anchorDate(c,i);return `${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())}`};
 const md=(c,i)=>{const d=anchorDate(c,i);return `${d.getUTCMonth()+1}月${d.getUTCDate()}日`};
 const mdS=(c,i)=>{const d=anchorDate(c,i);return `${d.getUTCMonth()+1}/${d.getUTCDate()}`};
@@ -465,7 +469,8 @@ function norm(d){d=d||{};
   let src=Array.isArray(d.gifts)?d.gifts.filter(g=>g&&typeof g==="object"):[];
   if(!d.start)src=[...src].sort((a,b)=>(Number(a.at)||0)-(Number(b.at)||0));
   const gifts=[];for(let i=0;i<n;i++){const g=src[i]||{};gifts.push({id:String(g.id||"day"+(i+1)),asset:String(g.photo||g.asset||""),caption:String(g.caption||"").slice(0,300),song:String(g.song||"").slice(0,300)})}
-  return{title:String(d.title||"圣诞礼盒树").slice(0,30),sub:String(d.sub||"").slice(0,80),start,time,tzo,count:n,gifts}}
+  const skip=[...new Set((Array.isArray(d.skip)?d.skip:[]).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)))].sort().slice(0,30);
+  return{title:String(d.title||"圣诞礼盒树").slice(0,30),sub:String(d.sub||"").slice(0,80),start,time,tzo,count:n,skip,gifts}}
 
 /* gift state: opened in order, one unlocks per day */
 function states(){const now=Date.now()+skew;let prev=true;return cfg.gifts.map((g,i)=>{const at=+dayAt(cfg,i),o=!!opened[g.id],u=now>=at;
@@ -651,13 +656,14 @@ function edRender(){resize();
   fillPhotos($("eGifts"));
   const last=draft.count-1;$("eWhen").textContent=`第 1 份：${whenStr(draft,0)}；最后一份（第 ${draft.count} 份）：${whenStr(draft,last)}。`;
 }
-function openEditor(){$("eNow").value=localIn(new Date(skew?now():Math.max(Date.now(),+dayAt(cfg,0))));draft=JSON.parse(JSON.stringify(cfg));draft.people=[...people];draft.places=[...places];$("eP0").value=people[0];$("eP1").value=people[1];for(const n of [0,1]){$("eC"+n).innerHTML=Object.entries(CITIES).map(([k,c])=>`<option value="${k}">${c[0]}</option>`).join("");$("eC"+n).value=places[n]}$("eTitle").value=draft.title;$("eSub").value=draft.sub;$("eStart").value=draft.start;$("eTime").value=draft.time;$("eTz").value=String(draft.tzo);$("eCount").value=draft.count;$("estat").textContent="";edRender();$("eov").classList.add("show");$("eTitle").focus()}
+function openEditor(){$("eNow").value=localIn(new Date(skew?now():Math.max(Date.now(),+dayAt(cfg,0))));draft=JSON.parse(JSON.stringify(cfg));draft.people=[...people];draft.places=[...places];$("eP0").value=people[0];$("eP1").value=people[1];for(const n of [0,1]){$("eC"+n).innerHTML=Object.entries(CITIES).map(([k,c])=>`<option value="${k}">${c[0]}</option>`).join("");$("eC"+n).value=places[n]}$("eTitle").value=draft.title;$("eSub").value=draft.sub;$("eStart").value=draft.start;$("eTime").value=draft.time;$("eTz").value=String(draft.tzo);$("eCount").value=draft.count;$("eSkip").value=draft.skip.join(", ");$("estat").textContent="";edRender();$("eov").classList.add("show");$("eTitle").focus()}
 function closeEditor(){$("eov").classList.remove("show");$("editBtn").focus()}
 function setSkew(v){skew=v;store.set("xt-skew",v);const b=$("dbgBar");b.hidden=!v;
   if(v)b.textContent="调试中：现在当作 "+new Intl.DateTimeFormat("zh-CN",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(now()))+" · 点这里回到真实时间";
   render();renderWx()}
 const p2=n=>String(n).padStart(2,"0"),localIn=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}T${p2(d.getHours())}:${p2(d.getMinutes())}`;
 $("eNowGo").onclick=()=>{const v=$("eNow").value;if(!v)return;const t=new Date(v);if(isNaN(t))return;setSkew(+t-Date.now());closeEditor()};
+$("eSkipToday").onclick=()=>{const k=new Date(now()+draft.tzo*60000).toISOString().slice(0,10);draft.skip=norm({skip:[...draft.skip,k]}).skip;$("eSkip").value=draft.skip.join(", ");edRender();$("estat").textContent=`已加上 ${k}，记得点保存。`};
 $("eReset").onclick=()=>{opened={};store.set("xt2-opened",opened);render();const b=$("eReset"),t=b.textContent;b.textContent="✓ 已重置，关掉布置页面去点礼物试试";setTimeout(()=>b.textContent=t,3000)};
 $("eNowOff").onclick=()=>{setSkew(0);$("eNow").value=localIn(new Date())};
 $("dbgBar").onclick=()=>setSkew(0);
@@ -671,6 +677,7 @@ $("eov").addEventListener("change",async e=>{const t=e.target;
   if(t.id==="eTime"){if(/^\d{2}:\d{2}$/.test(t.value)){draft.time=t.value;edRender()}return}
   if(t.id==="eC0"||t.id==="eC1"){draft.places[+t.id.slice(2)]=t.value;return}
   if(t.id==="eTz"){draft.tzo=Number(t.value);edRender();return}
+  if(t.id==="eSkip"){draft.skip=norm({skip:t.value.match(/\d{4}-\d{2}-\d{2}/g)||[]}).skip;t.value=draft.skip.join(", ");edRender();return}
   if(t.id==="eCount"){const n=Math.min(MAXN,Math.max(1,parseInt(t.value)||draft.count));draft.count=n;t.value=n;edRender();return}
   if(t.dataset.up===undefined||!t.files[0])return;const i=+t.dataset.up,fl=t.files[0];
   if(fl.size>20*1024*1024){$("estat").textContent="照片太大了，请选 20MB 以内的。";return}
@@ -686,7 +693,7 @@ async function shrink(f){let bm;try{bm=await createImageBitmap(f)}catch(e){throw
   try{const k=Math.min(1,1800/Math.max(bm.width,bm.height));
   if(k===1&&f.size<1.5e6&&/^image\/(jpeg|png|webp|gif)$/.test(f.type))return f;const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);
   return await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(),"image/jpeg",.86))}catch(e){return f}}
-async function saveAll(c,ppl){const data={title:c.title,sub:c.sub,start:c.start,time:c.time,tzo:c.tzo,count:c.count,people:ppl,places:draft.places};
+async function saveAll(c,ppl){const data={title:c.title,sub:c.sub,start:c.start,time:c.time,tzo:c.tzo,count:c.count,skip:c.skip||[],people:ppl,places:draft.places};
   let r=await sbc.from("settings").upsert({id:1,data});if(r.error)throw r.error;
   const withSong=c.gifts.some(g=>g.song);r=await sbc.from("gifts").upsert(c.gifts.map((g,i)=>Object.assign({day:i+1,photo:g.asset,caption:g.caption,unlock_at:dayAt(c,i).toISOString()},withSong?{song:g.song||""}:{})));
   if(r.error){if(withSong&&/song/.test(r.error.message||""))throw new Error("数据库还没有“歌曲链接”这一栏：先在 Supabase 的 SQL Editor 运行新加的那一行。");throw r.error}
