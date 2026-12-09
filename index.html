@@ -120,6 +120,7 @@ h1 i.s::before{content:"";position:absolute;left:2%;right:2%;top:-.04em;height:.
 .three{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
 .sm{min-height:44px;min-width:44px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;padding:0 12px}
 .gi{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px 14px;padding:12px;border:1.5px solid var(--line);border-radius:14px;background:#fff;margin-bottom:10px}
+.gi .chk{display:flex;align-items:center;gap:6px;margin:4px 0 2px;color:var(--rose);font-size:14px;cursor:pointer}.gi .chk input{width:18px;height:18px;margin:0;accent-color:var(--rose)}
 .gi h4{margin:0;font:400 17px "ZCOOL KuaiLe","PingFang SC",sans-serif;color:var(--rose)}
 .th{width:84px;height:84px;border-radius:10px;background:var(--pinkl);overflow:hidden;display:grid;place-items:center;font-size:13px;color:var(--mute);text-align:center}
 .th img{width:100%;height:100%;object-fit:cover}
@@ -402,7 +403,10 @@ const tzName=o=>TZ[String(o)]||`UTC${o>=0?"+":""}${o/60}`;
 const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 /* schedule is anchored to one time zone (c.tzo minutes east of UTC) so both people share the same days */
 /* paused days (c.skip, dates in the tree's zone) push every later gift back one day */
-function offs(c,i){const sk=c.skip||[];if(!sk.length)return i;const [Y,M,D]=c.start.split("-").map(Number);let o=0,k=0;for(;;o++){const key=new Date(Date.UTC(Y,M-1,D+o)).toISOString().slice(0,10);if(sk.includes(key))continue;if(k===i)return o;k++}}
+/* c.dbl lists gift numbers (1-based) that open on the same day as the gift before them */
+function offs(c,i){const sk=c.skip||[],db=c.dbl||[];if(!sk.length&&!db.length)return i;const [Y,M,D]=c.start.split("-").map(Number);
+  const isSk=o=>sk.includes(new Date(Date.UTC(Y,M-1,D+o)).toISOString().slice(0,10));let o=0;while(isSk(o))o++;
+  for(let k=1;k<=i;k++){if(db.includes(k+1))continue;o++;while(isSk(o))o++}return o}
 function dayAt(c,i){const [Y,M,D]=c.start.split("-").map(Number),[h,m]=c.time.split(":").map(Number);return new Date(Date.UTC(Y,M-1,D+offs(c,i),h,m)-c.tzo*60000)}
 function anchorDate(c,i){const [Y,M,D]=c.start.split("-").map(Number);return new Date(Date.UTC(Y,M-1,D+offs(c,i)))}
 const dayKey=(c,i)=>{const d=anchorDate(c,i);return `${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())}`};
@@ -470,7 +474,8 @@ function norm(d){d=d||{};
   if(!d.start)src=[...src].sort((a,b)=>(Number(a.at)||0)-(Number(b.at)||0));
   const gifts=[];for(let i=0;i<n;i++){const g=src[i]||{};gifts.push({id:String(g.id||"day"+(i+1)),asset:String(g.photo||g.asset||""),caption:String(g.caption||"").slice(0,300),song:String(g.song||"").slice(0,300)})}
   const skip=[...new Set((Array.isArray(d.skip)?d.skip:[]).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)))].sort().slice(0,30);
-  return{title:String(d.title||"圣诞礼盒树").slice(0,30),sub:String(d.sub||"").slice(0,80),start,time,tzo,count:n,skip,gifts}}
+  const dbl=[...new Set((Array.isArray(d.dbl)?d.dbl:[]).map(Number).filter(x=>Number.isInteger(x)&&x>=2&&x<=MAXN))].sort((a,b)=>a-b);
+  return{title:String(d.title||"圣诞礼盒树").slice(0,30),sub:String(d.sub||"").slice(0,80),start,time,tzo,count:n,skip,dbl,gifts}}
 
 /* gift state: opened in order, one unlocks per day */
 function states(){const now=Date.now()+skew;let prev=true;return cfg.gifts.map((g,i)=>{const at=+dayAt(cfg,i),o=!!opened[g.id],u=now>=at;
@@ -652,7 +657,7 @@ $("ov").addEventListener("click",e=>{if(e.target===$("ov"))hide()});
 /* editor */
 function resize(){const n=draft.count;while(draft.gifts.length<n)draft.gifts.push({id:"day"+Date.now().toString(36)+draft.gifts.length,asset:"",caption:"",song:""})}
 function edRender(){resize();
-  $("eGifts").innerHTML=draft.gifts.slice(0,draft.count).map((g,i)=>`<div class="gi"><div class="th" id="th${i}">${g.asset?`<img alt="" data-photo="${esc(g.asset)}">`:"还没有照片"}</div><div><h4>第 ${i+1} 份 · ${md(draft,i)}</h4><label for="gc${i}">想对 TA 说的话</label><textarea id="gc${i}" data-i="${i}" maxlength="300" placeholder="会写在照片下面">${esc(g.caption)}</textarea><label for="gs${i}">歌曲链接（可以不填，Spotify / QQ音乐 / 网易云…）</label><input type="url" id="gs${i}" data-song="${i}" maxlength="300" placeholder="https://www.youtube.com/watch?v=…" value="${esc((g.song||"").replace(/#end=\d+$/,""))}"><label for="ge${i}">只放前几秒（只对 YouTube 有用，不填就放整首）</label><input type="number" id="ge${i}" data-songend="${i}" min="5" max="600" inputmode="numeric" placeholder="比如 45" value="${((/#end=(\d+)$/.exec(g.song||"")||[])[1])||""}"></div><div class="acts">${assets?`<label class="sm file">${g.asset?"换一张照片":"上传照片"}<input type="file" accept="image/*" data-up="${i}"></label>`:`<span class="meta">这里不能上传照片</span>`}${g.asset?`<button class="sm" data-rm="${i}">拿掉照片</button>`:""}</div></div>`).join("");
+  $("eGifts").innerHTML=draft.gifts.slice(0,draft.count).map((g,i)=>`<div class="gi"><div class="th" id="th${i}">${g.asset?`<img alt="" data-photo="${esc(g.asset)}">`:"还没有照片"}</div><div><h4>第 ${i+1} 份 · ${md(draft,i)}</h4>${i?`<label class="chk"><input type="checkbox" data-dbl="${i+1}"${draft.dbl.includes(i+1)?" checked":""}> 和第 ${i} 份同一天开（这天可以拆两份）</label>`:""}<label for="gc${i}">想对 TA 说的话</label><textarea id="gc${i}" data-i="${i}" maxlength="300" placeholder="会写在照片下面">${esc(g.caption)}</textarea><label for="gs${i}">歌曲链接（可以不填，Spotify / QQ音乐 / 网易云…）</label><input type="url" id="gs${i}" data-song="${i}" maxlength="300" placeholder="https://www.youtube.com/watch?v=…" value="${esc((g.song||"").replace(/#end=\d+$/,""))}"><label for="ge${i}">只放前几秒（只对 YouTube 有用，不填就放整首）</label><input type="number" id="ge${i}" data-songend="${i}" min="5" max="600" inputmode="numeric" placeholder="比如 45" value="${((/#end=(\d+)$/.exec(g.song||"")||[])[1])||""}"></div><div class="acts">${assets?`<label class="sm file">${g.asset?"换一张照片":"上传照片"}<input type="file" accept="image/*" data-up="${i}"></label>`:`<span class="meta">这里不能上传照片</span>`}${g.asset?`<button class="sm" data-rm="${i}">拿掉照片</button>`:""}</div></div>`).join("");
   fillPhotos($("eGifts"));
   const last=draft.count-1;$("eWhen").textContent=`第 1 份：${whenStr(draft,0)}；最后一份（第 ${draft.count} 份）：${whenStr(draft,last)}。`;
 }
@@ -677,6 +682,7 @@ $("eov").addEventListener("change",async e=>{const t=e.target;
   if(t.id==="eTime"){if(/^\d{2}:\d{2}$/.test(t.value)){draft.time=t.value;edRender()}return}
   if(t.id==="eC0"||t.id==="eC1"){draft.places[+t.id.slice(2)]=t.value;return}
   if(t.id==="eTz"){draft.tzo=Number(t.value);edRender();return}
+  if(t.dataset.dbl!==undefined){const k=+t.dataset.dbl;draft.dbl=norm({dbl:t.checked?[...draft.dbl,k]:draft.dbl.filter(x=>x!==k)}).dbl;edRender();return}
   if(t.id==="eSkip"){draft.skip=norm({skip:t.value.match(/\d{4}-\d{2}-\d{2}/g)||[]}).skip;t.value=draft.skip.join(", ");edRender();return}
   if(t.id==="eCount"){const n=Math.min(MAXN,Math.max(1,parseInt(t.value)||draft.count));draft.count=n;t.value=n;edRender();return}
   if(t.dataset.up===undefined||!t.files[0])return;const i=+t.dataset.up,fl=t.files[0];
@@ -693,7 +699,7 @@ async function shrink(f){let bm;try{bm=await createImageBitmap(f)}catch(e){throw
   try{const k=Math.min(1,1800/Math.max(bm.width,bm.height));
   if(k===1&&f.size<1.5e6&&/^image\/(jpeg|png|webp|gif)$/.test(f.type))return f;const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);
   return await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(),"image/jpeg",.86))}catch(e){return f}}
-async function saveAll(c,ppl){const data={title:c.title,sub:c.sub,start:c.start,time:c.time,tzo:c.tzo,count:c.count,skip:c.skip||[],people:ppl,places:draft.places};
+async function saveAll(c,ppl){const data={title:c.title,sub:c.sub,start:c.start,time:c.time,tzo:c.tzo,count:c.count,skip:c.skip||[],dbl:c.dbl||[],people:ppl,places:draft.places};
   let r=await sbc.from("settings").upsert({id:1,data});if(r.error)throw r.error;
   const withSong=c.gifts.some(g=>g.song);r=await sbc.from("gifts").upsert(c.gifts.map((g,i)=>Object.assign({day:i+1,photo:g.asset,caption:g.caption,unlock_at:dayAt(c,i).toISOString()},withSong?{song:g.song||""}:{})));
   if(r.error){if(withSong&&/song/.test(r.error.message||""))throw new Error("数据库还没有“歌曲链接”这一栏：先在 Supabase 的 SQL Editor 运行新加的那一行。");throw r.error}
