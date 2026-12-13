@@ -107,6 +107,10 @@ h1 i.s::before{content:"";position:absolute;left:2%;right:2%;top:-.04em;height:.
 .msg .who{font-size:13px;color:var(--blue)}
 .msg .txt{font:400 clamp(20px,5vw,24px)/1.4 "ZCOOL KuaiLe","PingFang SC",sans-serif;color:var(--rose);white-space:pre-wrap;overflow-wrap:anywhere;margin-top:2px}
 .msg.blank .txt{color:#c9a3ad;font-size:17px}
+.msg audio,.write audio{display:block;width:100%;height:40px;margin-top:8px}
+.voice{margin-top:10px}.voice .row{margin-top:6px;gap:8px}
+.btn.rec{width:100%}.btn.rec.on{background:var(--rose);border-color:var(--rose);color:#fff;animation:recp 1.2s ease-in-out infinite}
+@keyframes recp{50%{opacity:.75}}
 .write label{display:block;font-size:14px;color:var(--blue);margin:16px 0 6px}
 .write textarea{width:100%;min-height:90px;resize:vertical;font-size:17px;padding:10px 12px;border:2px solid var(--pink);border-radius:12px;background:#fff}
 .write textarea:focus{outline:none;border-color:var(--rose)}
@@ -482,7 +486,7 @@ function states(){const now=Date.now()+skew;let prev=true;return cfg.gifts.map((
   const s=o?"open":!u?"lock":prev?"ready":"wait";prev=prev&&o;return{g,i,at,s}})}
 const firstUnopened=()=>cfg.gifts.findIndex(g=>!opened[g.id]);
 
-function dayNotes(k){const out=[];for(const uid in notes){const e=notes[uid][k];if(e&&e.t)out.push({uid,t:e.t,at:e.at||0})}return out.sort((a,b)=>a.at-b.at)}
+function dayNotes(k){const out=[];for(const uid in notes){const e=notes[uid][k];if(e&&(e.t||e.v))out.push({uid,t:e.t||"",v:e.v||"",at:e.at||0})}return out.sort((a,b)=>a.at-b.at)}
 
 /* the pile beside the trunk, in stage units (760 x 760); listed top first, so gift 1 sits on top */
 const BW=88,L0=662.6,L1=621.6,L2=580.6;
@@ -597,7 +601,7 @@ function unbox(i,btn){return new Promise(done=>{
 
 let lastFocus=null,dayOpen=-1;
 function modal(h,meta,body,ok="收下啦"){lastFocus=document.activeElement;$("mh").textContent=h;$("mmeta").textContent=meta;$("mbody").innerHTML=body;$("mok").textContent=ok;$("mok").className=ok==="收下啦"?"btn pri":"btn";$("ov").classList.add("show");$("mok").focus()}
-function hide(){dayOpen=-1;$("ov").classList.remove("show");lastFocus&&lastFocus.focus()}
+function hide(){vReset();dayOpen=-1;$("ov").classList.remove("show");lastFocus&&lastFocus.focus()}
 function songHtml(u){u=String(u||"").trim();if(!/^https:\/\/[^\s"'<>]+$/.test(u))return "";
   const sp=/^https:\/\/open\.spotify\.com\/(?:intl-[a-z-]+\/)?(track|album|playlist|episode)\/([A-Za-z0-9]{10,40})/.exec(u);
   const emb=sp?`<iframe class="spot" title="一起听" src="https://open.spotify.com/embed/${sp[1]}/${sp[2]}?utm_source=generator&theme=0" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`:"";
@@ -618,30 +622,59 @@ async function names(){}
 let people=["我","你"];
 const who=uid=>uid+(uid===myId?"（我）":"");
 function dayBody(i){const k=dayKey(cfg,i),today=i===curIdx(cfg),ns=dayNotes(k);
-  let h=`<div class="msgs">`+(ns.length?ns.map(n=>`<div class="msg"><div class="who">${esc(who(n.uid))}</div><div class="txt">${esc(n.t)}</div></div>`).join(""):`<div class="msg blank"><div class="txt">${today?"今天还没有人写，写好就会挂到树上。":"这一天没有卡片。"}</div></div>`)+`</div>`;
+  let h=`<div class="msgs">`+(ns.length?ns.map(n=>`<div class="msg"><div class="who">${esc(who(n.uid))}</div>${n.t?`<div class="txt">${esc(n.t)}</div>`:""}${n.v?`<audio controls preload="none" data-voice="${esc(n.v)}"></audio>`:""}</div>`).join(""):`<div class="msg blank"><div class="txt">${today?"今天还没有人写，写好就会挂到树上。":"这一天没有卡片。"}</div></div>`)+`</div>`;
   if(today){const mine=(notes[myId]||{})[k];
     if(canWrite&&!myId)h+=`<div class="write"><label>先选一下你是谁（只问一次）</label><div class="row" style="justify-content:flex-start">${people.map(p=>`<button class="btn" data-me="${esc(p)}">${esc(p)}</button>`).join("")}</div></div>`;
-    else if(canWrite)h+=`<p class="meta">你是 ${esc(myId)} · <button class="sm" data-me="" style="min-height:32px">换一个</button></p><div class="write"><label for="wtxt">${mine?"改一改我今天写的":"我今天想说"}</label><textarea id="wtxt" maxlength="200" placeholder="写给 TA 的一句话">${esc(mine?mine.t:"")}</textarea><div class="row"><span class="status" id="wstat"></span><button class="btn pri" id="wsave">挂到树上</button></div></div>`;
+    else if(canWrite)h+=`<p class="meta">你是 ${esc(myId)} · <button class="sm" data-me="" style="min-height:32px">换一个</button></p><div class="write"><label for="wtxt">${mine?"改一改我今天写的":"我今天想说"}</label><textarea id="wtxt" maxlength="200" placeholder="写给 TA 的一句话（也可以只录语音）">${esc(mine?mine.t:"")}</textarea><div class="voice" id="wvoice"></div><div class="row"><span class="status" id="wstat"></span><button class="btn pri" id="wsave">挂到树上</button></div></div>`;
     else h+=`<p class="meta">卡片功能还没接上数据库。</p>`}
   else if(!ns.some(n=>n.uid===myId))h+=`<p class="meta">卡片只能在当天写。</p>`;
   return h}
-async function showDay(i){
+async function showDay(i){vReset();
   if(i>curIdx(cfg)){hint(`${md(cfg,i)}的卡片到那天才能写，${whenStr(cfg,i)}开始。`);return}
   await names([...new Set([myId,...Object.keys(notes)].filter(Boolean))]);
   dayOpen=i;modal(`${md(cfg,i)}的卡片`,i===curIdx(cfg)?"今天 · 想写就写一句":`第 ${i+1} 天`,dayBody(i),"合上卡片");
   const w=$("wtxt");if(w){w.focus();w.setSelectionRange(w.value.length,w.value.length)}}
-async function loadNotes(){const {data,error}=await sbc.from("notes").select("day,who,t,at").order("at");if(error)return;const out={};
-  (data||[]).forEach(r=>{if(!r||typeof r.t!=="string"||typeof r.who!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(r.day||""))return;(out[r.who]=out[r.who]||{})[r.day]={t:r.t.slice(0,200),at:Date.parse(r.at)||0}});
+async function loadNotes(){let {data,error}=await sbc.from("notes").select("day,who,t,at,v").order("at");
+  if(error)({data,error}=await sbc.from("notes").select("day,who,t,at").order("at"));if(error)return;const out={};
+  (data||[]).forEach(r=>{if(!r||typeof r.t!=="string"||typeof r.who!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(r.day||""))return;(out[r.who]=out[r.who]||{})[r.day]={t:r.t.slice(0,200),v:typeof r.v==="string"?r.v:"",at:Date.parse(r.at)||0}});
   notes=out;render();if(dayOpen>=0&&!$("wtxt"))$("mbody").innerHTML=dayBody(dayOpen)}
 async function saveNote(){const t=$("wtxt").value.trim().slice(0,200),k=dayKey(cfg,dayOpen);
   if(!canWrite||!myId)return;
   if(skew){$("wstat").textContent="现在是调试时间，卡片不会保存。先点上面的“回到真实时间”。";return}
-  $("wsave").disabled=true;$("wstat").textContent="正在挂上去…";
-  try{const r=t?await sbc.from("notes").upsert({day:k,who:myId,t}):await sbc.from("notes").delete().eq("day",k).eq("who",myId);if(r.error)throw r.error;
-    const days={...(notes[myId]||{})};if(t)days[k]={t,at:(days[k]&&days[k].at)||Date.now()};else delete days[k];notes[myId]=days;
-    render();$("mbody").innerHTML=dayBody(dayOpen);$("wstat")&&($("wstat").textContent="挂好啦。")}
-  catch(err){$("wstat").textContent="没挂上，网络不好或数据库没设好，再试一次。";$("wsave").disabled=false}}
-$("mbody").addEventListener("click",e=>{if(e.target.id==="wsave")saveNote();const m=e.target.dataset&&e.target.dataset.me;
+  if(vRec){$("wstat").textContent="先点“停止录音”，再挂上去。";return}
+  const old=((notes[myId]||{})[k]||{}).v||"",withV=!!(vBlob||old||vDrop);let v=vDrop?"":old;
+  $("wsave").disabled=true;$("wstat").textContent=vBlob?"正在上传语音…":"正在挂上去…";
+  try{if(vBlob){const ext=/mp4|m4a|aac/.test(vBlob.type)?"m4a":/ogg/.test(vBlob.type)?"ogg":"webm",path=`${k}/${Date.now().toString(36)}${Math.random().toString(36).slice(2,6)}.${ext}`;
+      const up=await sbc.storage.from("voices").upload(path,vBlob,{contentType:vBlob.type.split(";")[0]||"audio/webm",upsert:false});if(up.error)throw up.error;v=path}
+    const row={day:k,who:myId,t};if(withV)row.v=v;
+    const r=(t||v)?await sbc.from("notes").upsert(row):await sbc.from("notes").delete().eq("day",k).eq("who",myId);if(r.error)throw r.error;
+    if(old&&old!==v)sbc.storage.from("voices").remove([old]).catch(()=>{});
+    const days={...(notes[myId]||{})};if(t||v)days[k]={t,v,at:(days[k]&&days[k].at)||Date.now()};else delete days[k];notes[myId]=days;
+    vReset();render();$("mbody").innerHTML=dayBody(dayOpen);$("wstat")&&($("wstat").textContent="挂好啦。")}
+  catch(err){$("wstat").textContent=withV?"没挂上：如果是第一次用语音，要先在 Supabase 运行新加的那段 SQL；不然就是网络不好，再试一次。":"没挂上，网络不好或数据库没设好，再试一次。";$("wsave").disabled=false}}
+/* voice notes: recorded in the browser, stored in the private "voices" bucket, played with short-lived signed links */
+let vRec=null,vBlob=null,vDrop=false,vT=0,vTimer=0;const VMAX=60,vUrls={};
+function vMime(){if(!window.MediaRecorder||!MediaRecorder.isTypeSupported)return "";for(const m of ["audio/mp4;codecs=mp4a.40.2","audio/mp4","audio/webm;codecs=opus","audio/webm","audio/ogg"])if(MediaRecorder.isTypeSupported(m))return m;return ""}
+function vReset(){clearInterval(vTimer);if(vRec){vRec.onstop=null;try{vRec.state!=="inactive"&&vRec.stop()}catch(e){}vRec.stream.getTracks().forEach(t=>t.stop())}vRec=null;vBlob=null;vDrop=false}
+async function fillVoices(root){if(!sbc||!root)return;for(const a of root.querySelectorAll("audio[data-voice]:not([src])")){const p=a.dataset.voice;
+  try{if(!vUrls[p]){const {data,error}=await sbc.storage.from("voices").createSignedUrl(p,3600);if(error)throw error;vUrls[p]=data.signedUrl}a.src=vUrls[p]}
+  catch(e){a.replaceWith(Object.assign(document.createElement("p"),{className:"meta",textContent:"这段语音暂时放不出来。"}))}}}
+function vRender(){const el=$("wvoice");if(!el||dayOpen<0)return;const mine=(notes[myId]||{})[dayKey(cfg,dayOpen)],old=mine&&mine.v&&!vDrop?mine.v:"";
+  const can=!!(window.MediaRecorder&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
+  const again=lbl=>`<div class="row" style="justify-content:flex-start">${can?`<button class="sm" type="button" data-v="rec">重新录</button>`:""}<button class="sm" type="button" data-v="drop">${lbl}</button></div>`;
+  if(vRec)el.innerHTML=`<button class="btn rec on" type="button" data-v="stop">■ 停止录音 · <span id="vsec">${vT}</span> / ${VMAX} 秒</button>`;
+  else if(vBlob)el.innerHTML=`<audio controls src="${URL.createObjectURL(vBlob)}"></audio>${again("不要这段语音")}<p class="meta">听一下，满意就点“挂到树上”。</p>`;
+  else if(old){el.innerHTML=`<audio controls preload="none" data-voice="${esc(old)}"></audio>${again("删掉语音")}`;fillVoices(el)}
+  else el.innerHTML=can?`<button class="btn rec" type="button" data-v="rec">🎙 录一段语音（最长 ${VMAX} 秒）</button>`:`<p class="meta">这个浏览器不能录音，换 Safari 或 Chrome 试试。</p>`}
+async function vStart(){vReset();let s;try{s=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){$("wstat").textContent="没拿到麦克风：请在浏览器弹出的提示里点“允许”。";return}
+  const m=vMime(),r=new MediaRecorder(s,m?{mimeType:m}:undefined),ch=[];if(MB.on)setMusic(false);
+  r.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
+  r.onstop=()=>{clearInterval(vTimer);s.getTracks().forEach(t=>t.stop());vRec=null;vBlob=ch.length?new Blob(ch,{type:r.mimeType||m||"audio/webm"}):null;vDrop=false;vRender()};
+  vRec=r;vT=0;r.start(250);vTimer=setInterval(()=>{vT++;const e=$("vsec");if(e)e.textContent=vT;if(vT>=VMAX&&r.state!=="inactive")r.stop()},1000);vRender()}
+new MutationObserver(()=>{const b=$("mbody");fillVoices(b);const w=$("wvoice");if(w&&!w.childElementCount)vRender()}).observe($("mbody"),{childList:true});
+document.addEventListener("play",e=>{if(e.target.tagName==="AUDIO"){if(MB.on)setMusic(false);document.querySelectorAll("audio").forEach(a=>a!==e.target&&a.pause())}},true);
+$("mbody").addEventListener("click",e=>{if(e.target.id==="wsave")saveNote();const vb=e.target.closest&&e.target.closest("[data-v]");
+  if(vb){const a=vb.dataset.v;if(a==="rec")vStart();else if(a==="stop"){if(vRec&&vRec.state!=="inactive")vRec.stop()}else if(a==="drop"){vBlob=null;vDrop=true;vRender();$("wstat").textContent="点“挂到树上”才会真的删掉。"}return}const m=e.target.dataset&&e.target.dataset.me;
   if(m!==undefined){myId=people.includes(m)?m:"";store.set("xt-who",myId);renderWx();if(dayOpen<0){hide();return}$("mbody").innerHTML=dayBody(dayOpen);render();const w=$("wtxt");w&&w.focus()}});
 
 $("writeBtn").onclick=()=>{const c=curIdx(cfg);if(c<0)return hint(`第一天还没开始，${whenStr(cfg,0)}起就能写卡片啦。`);showDay(c)};
@@ -650,7 +683,7 @@ $("pile").addEventListener("click",e=>{const b=e.target.closest(".gift");if(!b)r
   const shake=msg=>{b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");hint(msg)};
   if(s.s==="lock"){if(canEdit)return unbox(i,b).then(()=>showGift(i,true));return shake(`第 ${i+1} 份要到 ${whenStr(cfg,i)} 才能拆，${left(s.at)}，不许偷看。`)}
   if(s.s==="wait")return shake(`要按顺序拆哦，先拆第 ${firstUnopened()+1} 份。`);
-  if(s.s==="ready"){opened[s.g.id]=1;store.set("xt2-opened",opened);b.classList.add("open");b.classList.remove("ready");unbox(i,b).then(()=>{render();showGift(i);const o=$("ov");o.classList.add("gifted");setTimeout(()=>o.classList.remove("gifted"),700)})}else if(canEdit)unbox(i,b).then(()=>showGift(i));else showGift(i)});
+  if(s.s==="ready"){opened[s.g.id]=1;store.set("xt2-opened",opened);markOpened(i);b.classList.add("open");b.classList.remove("ready");unbox(i,b).then(()=>{render();showGift(i);const o=$("ov");o.classList.add("gifted");setTimeout(()=>o.classList.remove("gifted"),700)})}else if(canEdit)unbox(i,b).then(()=>showGift(i));else showGift(i)});
 $("close").onclick=hide;$("mok").onclick=hide;
 $("ov").addEventListener("click",e=>{if(e.target===$("ov"))hide()});
 
@@ -721,6 +754,13 @@ function useDemo(msg){demo=true;canWrite=true;myId="me";
   cfg=norm({title:"给你的圣诞树",start:`${yr}-12-06`,time:"14:00",tzo:540,count:17,gifts:[]});notes={};
   $("note").textContent=msg;$("note").hidden=false;render()}
 const C=(window.TREE&&window.TREE.url)?window.TREE:{url:"https://zvlmiluxhzjtuaqivnhu.supabase.co",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp2bG1pbHV4aHpqdHVhcWl2bmh1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0Njc1OTIsImV4cCI6MjExMjA0MzU5Mn0.c2zLsdh5nhz1PndYslyzdW1zNerR_0O6B3A6muN04fc",viewer:"tree@example.com"};let sbc=null,booted=false;
+/* which gifts the receiver has opened, shared across her devices (table "opened"); the admin's own opens stay local for testing */
+async function syncOpened(){if(!sbc||canEdit||!cfg)return;const {data,error}=await sbc.from("opened").select("day");if(error)return;
+  const srv=new Set((data||[]).map(r=>r.day)),miss=[];let ch=false;
+  cfg.gifts.forEach((g,i)=>{if(srv.has(i+1)&&!opened[g.id]){opened[g.id]=1;ch=true}else if(opened[g.id]&&!srv.has(i+1))miss.push({day:i+1})});
+  if(miss.length)sbc.from("opened").upsert(miss,{ignoreDuplicates:true}).then(()=>{},()=>{});
+  if(ch){store.set("xt2-opened",opened);render()}}
+function markOpened(i){if(sbc&&!canEdit&&!demo)sbc.from("opened").upsert({day:i+1},{ignoreDuplicates:true}).then(()=>{},()=>{})}
 async function loadTree(){const [st,gs]=await Promise.all([sbc.from("settings").select("data").eq("id",1).maybeSingle(),sbc.from("gifts").select("*")]);
   if(st.error)throw st.error;const d=(st.data&&st.data.data)||{},rows=gs.data||[];
   const ps=(Array.isArray(d.people)?d.people:[]).map(x=>String(x).trim().slice(0,12)).filter(Boolean);if(ps.length>=2)people=ps.slice(0,2);
@@ -731,6 +771,7 @@ async function boot(session){if(booted)return;booted=true;
   canEdit=!!session&&String(session.user.email||"").toLowerCase()!==String(C.viewer||"").toLowerCase();canWrite=true;assets=canEdit;if(canEdit){const k=Number(store.get("xt-skew",0))||0;if(k)setSkew(k)}else if(skew)setSkew(0);
   $("lov").classList.remove("show");$("editBtn").hidden=!canEdit;$("outBtn").hidden=false;
   try{await loadTree()}catch(e){$("sub").textContent="树没载入，刷新一下试试。";return}
+  syncOpened();setInterval(syncOpened,30000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncOpened()});
   loadNotes();setInterval(loadNotes,15000);loadWx();setInterval(loadWx,30*60000);setInterval(renderWx,30000);setInterval(()=>loadTree().catch(()=>{}),120000)}
 let adminMode=false;
 $("lswap").onclick=()=>{adminMode=!adminMode;$("lviewer").hidden=adminMode;$("ladmin").hidden=!adminMode;$("lcode").required=!adminMode;
